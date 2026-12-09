@@ -29,5 +29,24 @@
    "cumplida": false
   }
  ],
- "planes": []
+ "planes": [
+  {
+   "id": "mxg24a1wae8ke",
+   "titulo": "Charla familias",
+   "que": "Tendremos una charla doctrinal",
+   "donde": "En casa de la familia Nuñez",
+   "inicio": "2026-12-19T17:00",
+   "fin": "20:00",
+   "adulto": "Guillén Rodriguez-Rabadán",
+   "llevar": "Comida",
+   "edadMin": 6,
+   "edadMax": 12,
+   "familia": "fmxg1x9puddt99",
+   "autor": "mxg1zxd5xoten",
+   "apuntados": {
+    "fmxg1x9puddt99": 3
+   },
+   "fecha": 1796816444900
+  }
+ ]
 }
