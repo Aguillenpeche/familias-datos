@@ -29,7 +29,12 @@
    "lugar": "",
    "asistencia": true,
    "mod": 1796855083810,
-   "asis": {},
+   "asis": {
+    "fmxg1x9puddt99": {
+     "a": 1,
+     "n": 0
+    }
+   },
    "tareas": [
     {
      "t": "Cena",
