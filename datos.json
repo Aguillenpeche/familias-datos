@@ -64,7 +64,12 @@
    "lugar": "",
    "asistencia": true,
    "mod": 1796855029409,
-   "asis": {},
+   "asis": {
+    "fmxg1x9puddt99": {
+     "a": 1,
+     "n": 0
+    }
+   },
    "tareas": []
   }
  ],
