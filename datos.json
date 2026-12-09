@@ -24,7 +24,11 @@
    "titulo": "Charla hombres",
    "texto": "Tendremos la charla el próximo fin de semana",
    "fijado": true,
-   "fecha": 1796816872116
+   "fecha": 1796816872116,
+   "cuando": "",
+   "lugar": "",
+   "asistencia": true,
+   "mod": 1796833268003
   },
   {
    "id": "mxg3zmgp53q38",
