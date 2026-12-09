@@ -15,7 +15,15 @@
    "nombre": "Guillén Rodriguez-Rabadán"
   }
  ],
- "tablon": [],
+ "tablon": [
+  {
+   "id": "mxg2dfp0hgw7w",
+   "titulo": "Charla hombres",
+   "texto": "Tendremos la charla el próximo fin de semana",
+   "fijado": true,
+   "fecha": 1796816872116
+  }
+ ],
  "intenciones": [
   {
    "id": "mxg20kmyq8hsv",
