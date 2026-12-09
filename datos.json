@@ -78,6 +78,20 @@
     "fmxg1wutwdf5tw"
    ],
    "cumplida": false
+  },
+  {
+   "id": "mxgoczgjdrbhc",
+   "texto": "Mi abuela",
+   "familia": "fmxg1x9puddt99",
+   "autor": "mxg15f34b8udh",
+   "fecha": 1796853802627,
+   "rezan": [],
+   "cumplida": false,
+   "cadena": {
+    "desde": "2026-12-09",
+    "dias": 7,
+    "turnos": {}
+   }
   }
  ],
  "planes": [
