@@ -39,7 +39,13 @@
    "cuando": "",
    "lugar": "",
    "asistencia": true,
-   "mod": 1796833248555
+   "mod": 1796833248555,
+   "asis": {
+    "fmxg1x9puddt99": {
+     "a": 1,
+     "n": 0
+    }
+   }
   }
  ],
  "intenciones": [
