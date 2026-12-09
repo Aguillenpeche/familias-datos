@@ -31,7 +31,11 @@
    "titulo": "Charla mujeres",
    "texto": "El próximo 25, dia de Navidad, por la mañana tendremos charlas en casa de la familia Nuñez Roig",
    "fijado": true,
-   "fecha": 1796819587386
+   "fecha": 1796819587386,
+   "cuando": "",
+   "lugar": "",
+   "asistencia": true,
+   "mod": 1796833248555
   }
  ],
  "intenciones": [
