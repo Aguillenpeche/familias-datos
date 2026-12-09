@@ -90,7 +90,11 @@
    "cadena": {
     "desde": "2026-12-09",
     "dias": 7,
-    "turnos": {}
+    "turnos": {
+     "2026-12-09": [
+      "fmxg1x9puddt99"
+     ]
+    }
    }
   }
  ],
