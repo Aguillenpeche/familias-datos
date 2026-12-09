@@ -22,6 +22,13 @@
    "texto": "Tendremos la charla el próximo fin de semana",
    "fijado": true,
    "fecha": 1796816872116
+  },
+  {
+   "id": "mxg3zmgp53q38",
+   "titulo": "Charla mujeres",
+   "texto": "El próximo 25, dia de Navidad, por la mañana tendremos charlas en casa de la familia Nuñez Roig",
+   "fijado": true,
+   "fecha": 1796819587386
   }
  ],
  "intenciones": [
