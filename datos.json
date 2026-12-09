@@ -44,12 +44,13 @@
    "cuando": "",
    "lugar": "",
    "asistencia": true,
-   "mod": 1796833248555,
+   "mod": 1796855029409,
    "asis": {
     "fmxg1x9puddt99": {
      "no": true
     }
-   }
+   },
+   "tareas": []
   }
  ],
  "intenciones": [
