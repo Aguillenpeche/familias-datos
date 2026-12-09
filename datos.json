@@ -28,7 +28,13 @@
    "cuando": "",
    "lugar": "",
    "asistencia": true,
-   "mod": 1796833268003
+   "mod": 1796833268003,
+   "asis": {
+    "fmxg1x9puddt99": {
+     "a": 1,
+     "n": 0
+    }
+   }
   },
   {
    "id": "mxg3zmgp53q38",
