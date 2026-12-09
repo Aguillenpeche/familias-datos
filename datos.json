@@ -28,12 +28,26 @@
    "cuando": "",
    "lugar": "",
    "asistencia": true,
-   "mod": 1796833268003,
+   "mod": 1796855083810,
    "asis": {
     "fmxg1x9puddt99": {
      "no": true
     }
-   }
+   },
+   "tareas": [
+    {
+     "t": "Cena",
+     "f": null
+    },
+    {
+     "t": "Bebidas",
+     "f": null
+    },
+    {
+     "t": "Cuidar niños",
+     "f": null
+    }
+   ]
   },
   {
    "id": "mxg3zmgp53q38",
