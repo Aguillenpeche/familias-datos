@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Familias del grupo//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:mxg8r47af3795@familias
+DTSTAMP:20261209T154700Z
+DTSTART:20261212T180000
+DTEND:20261212T210000
+SUMMARY:Excursión a Toledo
+LOCATION:Iglesia de Santa Maria la Mayor. Cafetería D. Julio
+DESCRIPTION:Iremos a escuchar una Misa de rito mozárabe y después a tomar unos churros con chocolate.\nAdulto responsable: Cano Verheijen\nLlevar: Uma mochila y agua
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Excursión a Toledo
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
