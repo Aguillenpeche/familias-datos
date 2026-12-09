@@ -1,7 +1,12 @@
 {
  "v": 1,
  "grupo": "Matrimonios de Cubas",
- "familias": [],
+ "familias": [
+  {
+   "id": "fmxg1w179zvvn8",
+   "nombre": "Nuñez Roig"
+  }
+ ],
  "tablon": [],
  "intenciones": [],
  "planes": []
