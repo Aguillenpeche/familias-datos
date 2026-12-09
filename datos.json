@@ -142,5 +142,21 @@
     "fmxg1w179zvvn8": 1
    }
   }
+ ],
+ "encuestas": [
+  {
+   "id": "mxgovciw9oag4",
+   "preg": "¿Que día es mejor para ir de excursión a Toledo ?",
+   "ops": [
+    "Viernes 18",
+    "Sábado 19",
+    "Domingo 20"
+   ],
+   "votos": {},
+   "familia": "fmxg1x9puddt99",
+   "autor": "mxgm8cs9hl79v",
+   "fecha": 1796854659369,
+   "cerrada": false
+  }
  ]
 }
