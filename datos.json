@@ -18,7 +18,23 @@
    "boda": "07-07"
   }
  ],
- "tablon": [],
+ "tablon": [
+  {
+   "tipo": "aviso",
+   "publico": null,
+   "ponente": null,
+   "titulo": "Comida con Michel Cujó",
+   "texto": "Este sábado comemos con Michel. Estáis todos invitados",
+   "fijado": true,
+   "cuando": "2026-12-12T21:00",
+   "lugar": "",
+   "asistencia": false,
+   "tareas": [],
+   "id": "mxhqr2ud70k9q",
+   "fecha": 1796918285605,
+   "asis": {}
+  }
+ ],
  "intenciones": [
   {
    "id": "mxgoczgjdrbhc",
