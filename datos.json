@@ -18,23 +18,7 @@
    "boda": "07-07"
   }
  ],
- "tablon": [
-  {
-   "tipo": "aviso",
-   "publico": null,
-   "ponente": null,
-   "titulo": "Homs",
-   "texto": "Snneb",
-   "fijado": true,
-   "cuando": "",
-   "lugar": "",
-   "asistencia": false,
-   "tareas": [],
-   "id": "mxhqnowo6kkqm",
-   "fecha": 1796918127576,
-   "asis": {}
-  }
- ],
+ "tablon": [],
  "intenciones": [
   {
    "id": "mxgoczgjdrbhc",
