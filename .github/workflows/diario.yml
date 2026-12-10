@@ -123,13 +123,13 @@ jobs:
           // ---------- felicitaciones de hoy ----------
           if (modos.includes('felicitaciones')) {
             const md = HOY.slice(5), F = [];
-            (D.familias || []).forEach((f) => { if (f.boda === md) F.push(`Aniversario de boda de la ${f.nombre}`); });
+            (D.familias || []).forEach((f) => { if (f.boda === md) F.push(`Hoy es el aniversario de boda de ${f.nombre}`); });
             for (const [id, enc] of Object.entries(D.cumplesA || {})) {
               let c; try { c = abre(enc); } catch (e) { continue; }
               (c.m || []).forEach((x) => {
                 if ((x.f || '').slice(5) !== md) return;
                 const edad = +HOY.slice(0, 4) - +x.f.slice(0, 4);
-                F.push(x.r === 'h' && edad > 0 && edad < 40 ? `Hoy cumple ${edad} años ${x.n} (${fam(id)})` : `Cumpleaños de ${x.n} (${fam(id)})`);
+                F.push(x.r === 'h' && edad > 0 && edad < 40 ? `Hoy cumple ${edad} años ${x.n}` : `Hoy es el cumpleaños de ${x.n}`);
               });
             }
             console.log('Felicitaciones de hoy:', F.length ? F.join(' | ') : 'ninguna');
