@@ -78,21 +78,6 @@
    "id": "mxhs769ya1brb",
    "fecha": 1796920716166,
    "asis": {}
-  },
-  {
-   "tipo": "aviso",
-   "publico": null,
-   "ponente": null,
-   "titulo": "Provecho",
-   "texto": "Oh que bien",
-   "fijado": true,
-   "cuando": "2026-12-10T21:00",
-   "lugar": "",
-   "asistencia": false,
-   "tareas": [],
-   "id": "mxhsebyjukaba",
-   "fecha": 1796921050123,
-   "asis": {}
   }
  ],
  "intenciones": [
