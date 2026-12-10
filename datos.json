@@ -48,21 +48,6 @@
    "id": "mxhs49752w384",
    "fecha": 1796920579985,
    "asis": {}
-  },
-  {
-   "tipo": "aviso",
-   "publico": null,
-   "ponente": null,
-   "titulo": "Probando",
-   "texto": "Prueba",
-   "fijado": true,
-   "cuando": "",
-   "lugar": "",
-   "asistencia": false,
-   "tareas": [],
-   "id": "mxhs75emqj66p",
-   "fecha": 1796920715038,
-   "asis": {}
   }
  ],
  "intenciones": [
