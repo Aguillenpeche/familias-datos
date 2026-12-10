@@ -18,43 +18,7 @@
    "boda": "07-07"
   }
  ],
- "tablon": [
-  {
-   "id": "mxg2dfp0hgw7w",
-   "titulo": "Charla hombres",
-   "texto": "Tendremos la charla el próximo fin de semana",
-   "fijado": true,
-   "fecha": 1796816872116,
-   "cuando": "",
-   "lugar": "",
-   "asistencia": true,
-   "mod": 1796855083810,
-   "asis": {
-    "fmxg1x9puddt99": {
-     "a": 2,
-     "n": 0
-    },
-    "fmxg1w179zvvn8": {
-     "a": 2,
-     "n": 1
-    }
-   },
-   "tareas": [
-    {
-     "t": "Cena",
-     "f": null
-    },
-    {
-     "t": "Bebidas",
-     "f": null
-    },
-    {
-     "t": "Cuidar niños",
-     "f": null
-    }
-   ]
-  }
- ],
+ "tablon": [],
  "intenciones": [
   {
    "id": "mxg20kmyq8hsv",
