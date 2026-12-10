@@ -78,6 +78,21 @@
    "id": "mxhzimaqfinpu",
    "fecha": 1796933007458,
    "asis": {}
+  },
+  {
+   "tipo": "aviso",
+   "publico": null,
+   "ponente": null,
+   "titulo": "Cambiamos de sede",
+   "texto": "Cambio de lugar de la charla",
+   "fijado": true,
+   "cuando": "",
+   "lugar": "",
+   "asistencia": false,
+   "tareas": [],
+   "id": "mxi4yd75jtzov",
+   "fecha": 1796942140243,
+   "asis": {}
   }
  ],
  "intenciones": [],
