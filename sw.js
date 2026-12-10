@@ -1,6 +1,6 @@
-const CACHE='familias-ec46425695-ad3910520';
+const CACHE='familias-5713b47ac9-a03fb8ca2';
 const FILES=["./", "admin.html", "icon-180.png", "icon-192.png", "icon-512.png", "icon-admin-180.png", "icon-admin-192.png", "icon-admin-512.png", "icon-admin-maskable-512.png", "icon-maskable-512.png", "index.html", "manifest-admin.webmanifest", "manifest.webmanifest"];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()));});
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(FILES.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>{})))).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('push',e=>{let d={};try{d=e.data?e.data.json():{};}catch(_){d={body:e.data?e.data.text():''};}
   const jobs=[self.registration.showNotification(d.title||'Familias',{body:d.body||'',icon:'icon-192.png',badge:'badge-96.png',tag:d.tag||'familias',data:{url:d.url||'./'}})];
