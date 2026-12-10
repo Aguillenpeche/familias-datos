@@ -53,24 +53,6 @@
      "f": null
     }
    ]
-  },
-  {
-   "id": "mxg3zmgp53q38",
-   "titulo": "Charla mujeres",
-   "texto": "El próximo 25, dia de Navidad, por la mañana tendremos charlas en casa de la familia Nuñez Roig",
-   "fijado": true,
-   "fecha": 1796819587386,
-   "cuando": "",
-   "lugar": "",
-   "asistencia": true,
-   "mod": 1796855029409,
-   "asis": {
-    "fmxg1x9puddt99": {
-     "a": 2,
-     "n": 0
-    }
-   },
-   "tareas": []
   }
  ],
  "intenciones": [
