@@ -80,46 +80,7 @@
    "asis": {}
   }
  ],
- "intenciones": [
-  {
-   "id": "mxgoczgjdrbhc",
-   "texto": "Mi abuela",
-   "familia": "fmxg1x9puddt99",
-   "autor": "mxg15f34b8udh",
-   "fecha": 1796853802627,
-   "rezan": [],
-   "cumplida": false,
-   "cadena": {
-    "desde": "2026-12-09",
-    "dias": 7,
-    "turnos": {
-     "2026-12-12": [
-      "fmxg1x9puddt99"
-     ],
-     "2026-12-10": [
-      "fmxg1w179zvvn8",
-      "fmxg1x9puddt99"
-     ],
-     "2026-12-14": [
-      "fmxg1w179zvvn8",
-      "fmxg1x9puddt99"
-     ],
-     "2026-12-09": [
-      "fmxg1x9puddt99"
-     ],
-     "2026-12-13": [
-      "fmxg1x9puddt99"
-     ],
-     "2026-12-15": [
-      "fmxg1x9puddt99"
-     ],
-     "2026-12-11": [
-      "fmxg1x9puddt99"
-     ]
-    }
-   }
-  }
- ],
+ "intenciones": [],
  "planes": [
   {
    "id": "mxg8r47af3795",
