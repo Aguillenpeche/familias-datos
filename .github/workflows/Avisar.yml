@@ -35,6 +35,7 @@ jobs:
         env:
           AVISOS_CLAVES: ${{ secrets.AVISOS_CLAVES }}
           ANTES: ${{ github.event.before }}
+          EVENTO: ${{ github.event_name }}
           REPO: ${{ github.repository }}
         run: |
           cat > avisar.cjs <<'EOF'
@@ -46,7 +47,8 @@ jobs:
 
           const leer = (ref) => { try { return JSON.parse(cp.execSync(`git show ${ref}:datos.json`, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })); } catch (e) { return null; } };
           const ahora = JSON.parse(fs.readFileSync('datos.json', 'utf8'));
-          const antes = /^0+$/.test(process.env.ANTES || '') || !process.env.ANTES ? null : leer(process.env.ANTES);
+          const prueba = process.env.EVENTO === 'workflow_dispatch';
+          const antes = prueba ? ahora : (/^0+$/.test(process.env.ANTES || '') || !process.env.ANTES ? null : leer(process.env.ANTES));
           if (!antes) { console.log('Sin versión anterior con la que comparar.'); process.exit(0); }
 
           const ids = (l) => new Set((l || []).map((x) => x.id));
@@ -58,9 +60,12 @@ jobs:
           nuevos('planes').forEach((x) => N.push({ autor: x.autor, tab: 'planes', title: 'Nuevo plan para los chicos', body: x.titulo + (x.familia ? ' · ' + fam(x.familia) : '') }));
           nuevos('encuestas').forEach((x) => N.push({ autor: x.autor, tab: 'tablon', title: 'Nueva encuesta', body: x.preg }));
           nuevos('intenciones').forEach((x) => N.push({ autor: x.autor, tab: 'oracion', title: 'Nueva intención de oración', body: corta(x.texto, 90) }));
-          if (!N.length) { console.log('Nada nuevo que avisar.'); process.exit(0); }
+          if (prueba) N.push({ autor: null, tab: 'tablon', title: 'Prueba de avisos', body: 'Si ves esto, los avisos funcionan en este móvil.' });
+          console.log('Novedades:', N.length ? N.map((x) => x.title + ' (' + x.body + ')').join(' | ') : 'ninguna');
+          if (!N.length) { console.log('Nada nuevo que avisar (por ejemplo, un voto, una edición o un borrado).'); process.exit(0); }
 
           let S = { v: 1, s: {} };
+          
           try { S = JSON.parse(fs.readFileSync('suscripciones.json', 'utf8')); } catch (e) { console.log('Nadie ha activado los avisos todavía.'); process.exit(0); }
           const rsa = crypto.createPrivateKey(K.rsa);
           const abre = (o) => {
@@ -74,13 +79,14 @@ jobs:
           (async () => {
             for (const [clave, enc] of Object.entries(S.s || {})) {
               let s; try { s = abre(enc); } catch (e) { console.log('No se pudo abrir una suscripción.'); continue; }
-              const mios = N.filter((x) => x.autor !== s.dev);
-              if (!mios.length) continue;
+              const quien = s.admin ? 'Administración' : fam(s.fam);
+              const mios = N.filter((x) => prueba || x.autor !== s.dev);
+              if (!mios.length) { console.log(quien + ': no se le avisa porque lo ha publicado desde ese mismo móvil.'); continue; }
               const tab = mios[0].tab, url = (s.admin ? 'admin.html' : './') + '#' + (s.admin ? (tab === 'tablon' ? 'tablon' : 'moderar') : tab);
               const p = mios.length === 1 ? { title: mios[0].title, body: mios[0].body } : { title: mios.length + ' novedades en Familias', body: mios.map((x) => x.body).slice(0, 3).join(' · ') };
               Object.assign(p, { url, n: mios.length, tag: 'familias-' + Date.now() });
-              try { await webpush.sendNotification(s.sub, JSON.stringify(p), { TTL: 86400, urgency: 'normal' }); console.log('Enviado'); }
-              catch (e) { console.log('Fallo', e.statusCode); if (e.statusCode === 404 || e.statusCode === 410) muertos.push(clave); }
+              try { await webpush.sendNotification(s.sub, JSON.stringify(p), { TTL: 86400, urgency: 'high' }); console.log(quien + ': enviado.'); }
+              catch (e) { console.log(quien + ': fallo ' + e.statusCode + ' ' + (e.body || '').slice(0, 120)); if (e.statusCode === 404 || e.statusCode === 410) muertos.push(clave); }
             }
             if (muertos.length) {
               muertos.forEach((k) => delete S.s[k]);
