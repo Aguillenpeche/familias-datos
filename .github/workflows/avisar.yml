@@ -1,0 +1,108 @@
+name: Avisos al móvil
+
+# Cada vez que la app guarda datos.json, envía un aviso a los móviles
+# que lo han activado con lo que haya de nuevo (avisos, planes, encuestas, intenciones).
+
+on:
+  push:
+    branches: [main]
+    paths: [datos.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: avisos
+  cancel-in-progress: false
+
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Preparar
+        run: npm install --no-save --no-audit --no-fund web-push@3.6.7
+
+      - name: Enviar avisos
+        env:
+          AVISOS_CLAVES: ${{ secrets.AVISOS_CLAVES }}
+          ANTES: ${{ github.event.before }}
+          EVENTO: ${{ github.event_name }}
+          MENSAJE: ${{ github.event.head_commit.message }}
+          REPO: ${{ github.repository }}
+        run: |
+          cat > avisar.cjs <<'EOF'
+          const fs = require('fs'), cp = require('child_process'), crypto = require('crypto'), webpush = require('web-push');
+          if (!process.env.AVISOS_CLAVES) { console.log('Falta el secreto AVISOS_CLAVES.'); process.exit(0); }
+          const K = JSON.parse(process.env.AVISOS_CLAVES);
+          const [dueno, repo] = process.env.REPO.split('/');
+          webpush.setVapidDetails(`https://${dueno.toLowerCase()}.github.io/${repo}/`, K.vapidPublic, K.vapidPrivate);
+
+          const leer = (ref) => { try { return JSON.parse(cp.execSync(`git show ${ref}:datos.json`, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })); } catch (e) { return null; } };
+          const ahora = JSON.parse(fs.readFileSync('datos.json', 'utf8'));
+          if (/^Restaurar/.test(process.env.MENSAJE || '')) { console.log('Copia restaurada: no se avisa.'); process.exit(0); }
+          const prueba = process.env.EVENTO === 'workflow_dispatch';
+          const antes = prueba ? ahora : (/^0+$/.test(process.env.ANTES || '') || !process.env.ANTES ? null : leer(process.env.ANTES));
+          if (!antes) { console.log('Sin versión anterior con la que comparar.'); process.exit(0); }
+
+          const ids = (l) => new Set((l || []).map((x) => x.id));
+          const nuevos = (k) => (ahora[k] || []).filter((x) => !ids(antes[k]).has(x.id));
+          const fam = (id) => ((ahora.familias || []).find((f) => f.id === id) || {}).nombre || 'Una familia';
+          const corta = (t, n) => (t || '').length > n ? t.slice(0, n - 1) + '…' : (t || '');
+          const N = [];
+          nuevos('tablon').forEach((x) => N.push({ autor: x.autor, tab: 'tablon', title: x.tipo === 'charla' ? 'Nueva charla' : x.tipo === 'encuentro' ? 'Nuevo encuentro' : 'Nuevo aviso', body: x.titulo }));
+          nuevos('planes').forEach((x) => N.push({ autor: x.autor, tab: 'planes', title: 'Nuevo plan para los chicos', body: x.titulo + (x.familia ? ' · ' + fam(x.familia) : '') }));
+          nuevos('encuestas').forEach((x) => N.push({ autor: x.autor, tab: 'tablon', title: 'Nueva encuesta', body: x.preg }));
+          nuevos('intenciones').forEach((x) => N.push({ autor: x.autor, tab: 'oracion', title: 'Nueva intención de oración', body: corta(x.texto, 90) }));
+          if (prueba) N.push({ autor: null, tab: 'tablon', title: 'Prueba de avisos', body: 'Si ves esto, los avisos funcionan en este móvil.' });
+          console.log('Novedades:', N.length ? N.map((x) => x.title + ' (' + x.body + ')').join(' | ') : 'ninguna');
+          if (!N.length) { console.log('Nada nuevo que avisar (por ejemplo, un voto, una edición o un borrado).'); process.exit(0); }
+
+          let S = { v: 1, s: {} };
+          
+          try { S = JSON.parse(fs.readFileSync('suscripciones.json', 'utf8')); } catch (e) { console.log('Nadie ha activado los avisos todavía.'); process.exit(0); }
+          const rsa = crypto.createPrivateKey(K.rsa);
+          const abre = (o) => {
+            const k = crypto.privateDecrypt({ key: rsa, padding: crypto.constants.RSA_PKCS1_OAEP_PADDING, oaepHash: 'sha256' }, Buffer.from(o.k, 'base64'));
+            const c = Buffer.from(o.c, 'base64'), d = crypto.createDecipheriv('aes-256-gcm', k, Buffer.from(o.i, 'base64'));
+            d.setAuthTag(c.subarray(c.length - 16));
+            return JSON.parse(Buffer.concat([d.update(c.subarray(0, c.length - 16)), d.final()]).toString('utf8'));
+          };
+
+          const muertos = [];
+          (async () => {
+            for (const [clave, enc] of Object.entries(S.s || {})) {
+              let s; try { s = abre(enc); } catch (e) { console.log('No se pudo abrir una suscripción.'); continue; }
+              const quien = s.admin ? 'Administración' : fam(s.fam);
+              const mios = N.filter((x) => prueba || x.autor !== s.dev);
+              if (!mios.length) { console.log(quien + ': no se le avisa porque lo ha publicado desde ese mismo móvil.'); continue; }
+              const tab = mios[0].tab, url = (s.admin ? 'admin.html' : './') + '#' + (s.admin ? (tab === 'tablon' ? 'tablon' : 'moderar') : tab);
+              const p = mios.length === 1 ? { title: mios[0].title, body: mios[0].body } : { title: mios.length + ' novedades en Familias', body: mios.map((x) => x.body).slice(0, 3).join(' · ') };
+              Object.assign(p, { url, n: mios.length, tag: 'familias-' + Date.now() });
+              try { await webpush.sendNotification(s.sub, JSON.stringify(p), { TTL: 86400, urgency: 'high' }); console.log(quien + ': enviado.'); }
+              catch (e) { console.log(quien + ': fallo ' + e.statusCode + ' ' + (e.body || '').slice(0, 120)); if (e.statusCode === 404 || e.statusCode === 410) muertos.push(clave); }
+            }
+            if (muertos.length) {
+              muertos.forEach((k) => delete S.s[k]);
+              fs.writeFileSync('suscripciones.json', JSON.stringify(S, null, 1));
+              fs.writeFileSync('.limpiar', '1');
+            }
+          })();
+          EOF
+          node avisar.cjs
+          if [ -f .limpiar ]; then
+            git config user.name "avisos"
+            git config user.email "avisos@users.noreply.github.com"
+            git add suscripciones.json
+            git commit -m "Quitar móviles que ya no reciben avisos" || true
+            git pull --rebase || true
+            git push || true
+          fi

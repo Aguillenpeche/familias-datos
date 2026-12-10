@@ -1,0 +1,162 @@
+name: Recordatorios y copias
+
+# Cada tarde: recordatorio de lo que hay mañana a quien le toca.
+# Cada mañana: felicitaciones de cumpleaños y aniversarios de boda.
+# Los domingos por la mañana: copia de seguridad de datos.json en la carpeta copias/.
+# Las horas van en hora de Madrid aproximada (GitHub usa hora universal y puede retrasarse unos minutos).
+
+on:
+  schedule:
+    - cron: '57 17 * * *'
+    - cron: '3 7 * * *'
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: 'Qué hacer ahora'
+        type: choice
+        options: [recordatorios, felicitaciones, copia]
+        default: recordatorios
+
+permissions:
+  contents: write
+
+concurrency:
+  group: avisos
+  cancel-in-progress: false
+
+jobs:
+  diario:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Preparar
+        run: npm install --no-save --no-audit --no-fund web-push@3.6.7
+
+      - name: Hacer
+        env:
+          AVISOS_CLAVES: ${{ secrets.AVISOS_CLAVES }}
+          REPO: ${{ github.repository }}
+          PROGRAMA: ${{ github.event.schedule }}
+          MODO: ${{ github.event.inputs.modo }}
+        run: |
+          cat > diario.cjs <<'EOF'
+          const fs = require('fs'), crypto = require('crypto');
+          const hoyMadrid = (d) => new Date(d).toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' });
+          const ahora = Date.now(), HOY = hoyMadrid(ahora), MANANA = hoyMadrid(ahora + 86400000);
+          const diaSemana = new Date(ahora).toLocaleDateString('en-US', { timeZone: 'Europe/Madrid', weekday: 'short' });
+          let modos = [];
+          if (process.env.MODO) modos = [process.env.MODO];
+          else if (process.env.PROGRAMA === '57 17 * * *') modos = ['recordatorios'];
+          else if (process.env.PROGRAMA === '3 7 * * *') modos = ['felicitaciones'].concat(diaSemana === 'Sun' ? ['copia'] : []);
+          console.log('Hoy', HOY, '· modos:', modos.join(', ') || 'ninguno');
+          const D = JSON.parse(fs.readFileSync('datos.json', 'utf8'));
+
+          // ---------- copia de seguridad ----------
+          if (modos.includes('copia')) {
+            fs.mkdirSync('copias', { recursive: true });
+            fs.copyFileSync('datos.json', `copias/datos-${HOY}.json`);
+            const L = fs.readdirSync('copias').filter((f) => /^datos-\d{4}-\d\d-\d\d\.json$/.test(f)).sort();
+            L.slice(0, Math.max(0, L.length - 12)).forEach((f) => fs.unlinkSync('copias/' + f));
+            fs.writeFileSync('.subir', '1');
+            console.log('Copia guardada: copias/datos-' + HOY + '.json (se guardan las 12 últimas)');
+          }
+          if (!modos.some((m) => m !== 'copia')) process.exit(0);
+
+          if (!process.env.AVISOS_CLAVES) { console.log('Falta el secreto AVISOS_CLAVES.'); process.exit(0); }
+          const webpush = require('web-push');
+          const K = JSON.parse(process.env.AVISOS_CLAVES);
+          const [dueno, repo] = process.env.REPO.split('/');
+          webpush.setVapidDetails(`https://${dueno.toLowerCase()}.github.io/${repo}/`, K.vapidPublic, K.vapidPrivate);
+          const rsa = crypto.createPrivateKey(K.rsa);
+          const abre = (o) => {
+            const k = crypto.privateDecrypt({ key: rsa, padding: crypto.constants.RSA_PKCS1_OAEP_PADDING, oaepHash: 'sha256' }, Buffer.from(o.k, 'base64'));
+            const c = Buffer.from(o.c, 'base64'), d = crypto.createDecipheriv('aes-256-gcm', k, Buffer.from(o.i, 'base64'));
+            d.setAuthTag(c.subarray(c.length - 16));
+            return JSON.parse(Buffer.concat([d.update(c.subarray(0, c.length - 16)), d.final()]).toString('utf8'));
+          };
+          let S = { s: {} };
+          try { S = JSON.parse(fs.readFileSync('suscripciones.json', 'utf8')); } catch (e) { console.log('Nadie ha activado los avisos.'); process.exit(0); }
+          const subs = [];
+          for (const [clave, enc] of Object.entries(S.s || {})) { try { subs.push(Object.assign({ clave }, abre(enc))); } catch (e) { console.log('No se pudo abrir una suscripción.'); } }
+
+          const fam = (id) => ((D.familias || []).find((f) => f.id === id) || {}).nombre || 'Una familia';
+          const hora = (s) => (s || '').slice(11, 16);
+          const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+          const envios = new Map(); // clave -> [{title, body, url}]
+          const para = (s, m) => { if (!envios.has(s.clave)) envios.set(s.clave, { s, m: [] }); envios.get(s.clave).m.push(m); };
+
+          // ---------- recordatorios de mañana ----------
+          if (modos.includes('recordatorios')) {
+            const planes = (D.planes || []).filter((p) => (p.inicio || '').slice(0, 10) === MANANA);
+            const avisos = (D.tablon || []).filter((t) => (t.cuando || '').slice(0, 10) === MANANA);
+            console.log('Mañana', MANANA, ':', planes.length, 'planes,', avisos.length, 'avisos con fecha');
+            for (const s of subs) {
+              for (const p of planes) {
+                const ap = p.apuntados || {}, total = Object.values(ap).reduce((a, b) => a + (+b || 0), 0);
+                if (s.admin) para(s, { t: p.titulo, b: `${hora(p.inicio)} · ${total} chicos apuntados`, tab: 'tablon' });
+                else if (ap[s.fam] > 0) para(s, { t: p.titulo, b: `${hora(p.inicio)}${p.donde ? ' · ' + p.donde : ''} · ${ap[s.fam]} de vuestros chicos`, c: hora(p.inicio), tab: 'planes' });
+              }
+              for (const a of avisos) {
+                const asis = a.asis || {}, mias = (a.tareas || []).filter((x) => x.f && x.f === s.fam).map((x) => x.t);
+                const libres = (a.tareas || []).filter((x) => !x.f).length;
+                if (s.admin) {
+                  const van = Object.values(asis).filter((m) => !m.no && (m.a || m.n)).length;
+                  const sin = (D.familias || []).filter((f) => !asis[f.id]).length;
+                  para(s, { t: a.titulo, b: `${hora(a.cuando)}${a.asistencia ? ` · van ${van}, sin responder ${sin}` : ''}${libres ? ` · ${libres} tareas sin cubrir` : ''}`, tab: 'tablon' });
+                  continue;
+                }
+                const m = asis[s.fam];
+                if (a.asistencia && m && m.no && !mias.length) continue;
+                let b = `${hora(a.cuando)}${a.lugar ? ' · ' + a.lugar : ''}`, c = hora(a.cuando);
+                if (a.asistencia && !m) { b += ' · Aún no habéis dicho si vais'; c += ', ¿vais?'; }
+                if (mias.length) { b += ' · Os encargáis de: ' + mias.join(', '); c += ', os encargáis de ' + mias.join(' y ').toLowerCase(); }
+                para(s, { t: a.titulo, b, c, tab: 'tablon' });
+              }
+            }
+          }
+
+          // ---------- felicitaciones de hoy ----------
+          if (modos.includes('felicitaciones')) {
+            const md = HOY.slice(5), F = [];
+            (D.familias || []).forEach((f) => { if (f.boda === md) F.push(`Aniversario de boda de la ${f.nombre}`); });
+            for (const [id, enc] of Object.entries(D.cumplesA || {})) {
+              let c; try { c = abre(enc); } catch (e) { continue; }
+              (c.m || []).forEach((x) => {
+                if ((x.f || '').slice(5) !== md) return;
+                const edad = +HOY.slice(0, 4) - +x.f.slice(0, 4);
+                F.push(x.r === 'h' && edad > 0 && edad < 40 ? `Hoy cumple ${edad} años ${x.n} (${fam(id)})` : `Cumpleaños de ${x.n} (${fam(id)})`);
+              });
+            }
+            console.log('Felicitaciones de hoy:', F.length ? F.join(' | ') : 'ninguna');
+            if (F.length) for (const s of subs) F.forEach((x) => para(s, { t: '¡Felicidades!', b: x, tab: 'agenda', fel: true }));
+          }
+
+          const muertos = [];
+          (async () => {
+            for (const { s, m } of envios.values()) {
+              const quien = s.admin ? 'Administración' : fam(s.fam);
+              const fel = m.every((x) => x.fel);
+              const titulo = fel ? '¡Felicidades!' : m.length === 1 ? 'Mañana: ' + m[0].t : `Mañana tenéis ${m.length} cosas`;
+              const cuerpo = fel ? m.map((x) => x.b).join(' · ') : m.length === 1 ? m[0].b : m.map((x) => `${x.t} (${x.c || x.b.split(' · ')[0]})`).join(' · ');
+              const p = { title: titulo, body: cuerpo, url: (s.admin ? 'admin.html' : './') + '#' + (s.admin ? 'tablon' : m[0].tab), n: m.length, tag: 'familias-' + (fel ? 'fel-' : 'rec-') + HOY };
+              try { await webpush.sendNotification(s.sub, JSON.stringify(p), { TTL: 43200, urgency: 'high' }); console.log(quien + ': enviado · ' + titulo); }
+              catch (e) { console.log(quien + ': fallo ' + e.statusCode); if (e.statusCode === 404 || e.statusCode === 410) muertos.push(s.clave); }
+            }
+            if (!envios.size) console.log('Nada que enviar.');
+            if (muertos.length) { muertos.forEach((k) => delete S.s[k]); fs.writeFileSync('suscripciones.json', JSON.stringify(S, null, 1)); fs.writeFileSync('.subir', '1'); }
+          })();
+          EOF
+          node diario.cjs
+          if [ -f .subir ]; then
+            git config user.name "familias"
+            git config user.email "familias@users.noreply.github.com"
+            git add -A copias suscripciones.json 2>/dev/null || true
+            git commit -m "Copia de seguridad y mantenimiento" || true
+            git pull --rebase || true
+            git push || true
+          fi
