@@ -145,31 +145,7 @@
   }
  ],
  "intenciones": [],
- "planes": [
-  {
-   "titulo": "Jjbbbbbbb",
-   "que": "Bbbbb",
-   "donde": "Bbjbb",
-   "inicio": "2026-12-26T17:00",
-   "fin": "20:00",
-   "adulto": "Nuñez Roig",
-   "llevar": "Merienda",
-   "edadMin": 6,
-   "edadMax": 12,
-   "plazas": null,
-   "id": "mxixwrbuloosl",
-   "familia": "fmxg1w179zvvn8",
-   "autor": "mxi2athffuje2",
-   "apuntados": {
-    "fmxg1w179zvvn8": 4
-   },
-   "coches": {},
-   "fecha": 1796990774107,
-   "nov": {
-    "fmxg1x9puddt99": true
-   }
-  }
- ],
+ "planes": [],
  "encuestas": [],
  "fichas": {
   "fmxg1x9puddt99": {
