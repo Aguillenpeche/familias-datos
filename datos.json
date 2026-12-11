@@ -79,16 +79,7 @@
   "lib": [],
   "fijo": {
    "5r": {
-    "c": [
-     {
-      "f": "fmxg1x9puddt99",
-      "p": 4,
-      "k": [
-       "fmxg1x9puddt99.fibgu",
-       "fmxjgb5whi8ndj.4ybbc"
-      ]
-     }
-    ],
+    "c": [],
     "x": []
    },
    "1l": {
@@ -107,16 +98,7 @@
     ]
    },
    "1r": {
-    "c": [
-     {
-      "f": "fmxg1x9puddt99",
-      "p": 4,
-      "k": [
-       "fmxg1x9puddt99.fibgu",
-       "fmxjgb5whi8ndj.4ybbc"
-      ]
-     }
-    ],
+    "c": [],
     "x": [
      "fmxg1w179zvvn8.ane04"
     ]
@@ -135,16 +117,7 @@
     "x": []
    },
    "2r": {
-    "c": [
-     {
-      "f": "fmxg1x9puddt99",
-      "p": 4,
-      "k": [
-       "fmxg1x9puddt99.fibgu",
-       "fmxjgb5whi8ndj.4ybbc"
-      ]
-     }
-    ],
+    "c": [],
     "x": []
    },
    "3l": {
@@ -161,16 +134,7 @@
     "x": []
    },
    "3r": {
-    "c": [
-     {
-      "f": "fmxg1x9puddt99",
-      "p": 4,
-      "k": [
-       "fmxg1x9puddt99.fibgu",
-       "fmxjgb5whi8ndj.4ybbc"
-      ]
-     }
-    ],
+    "c": [],
     "x": []
    },
    "4l": {
@@ -187,16 +151,7 @@
     "x": []
    },
    "4r": {
-    "c": [
-     {
-      "f": "fmxg1x9puddt99",
-      "p": 4,
-      "k": [
-       "fmxg1x9puddt99.fibgu",
-       "fmxjgb5whi8ndj.4ybbc"
-      ]
-     }
-    ],
+    "c": [],
     "x": []
    },
    "5l": {
@@ -217,7 +172,7 @@
   "u": {
    "f": "fmxg1x9puddt99",
    "dev": "mxjfmelkmh3jz",
-   "t": 1797028734046
+   "t": 1797028779419
   },
   "tu": []
  }
