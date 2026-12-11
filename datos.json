@@ -49,6 +49,21 @@
    "id": "mxhs49752w384",
    "fecha": 1796920579985,
    "asis": {}
+  },
+  {
+   "tipo": "aviso",
+   "publico": null,
+   "ponente": null,
+   "titulo": "Comida Navideña",
+   "texto": "La tradicional fiesta de Navidad",
+   "fijado": true,
+   "cuando": "2026-12-24T21:00",
+   "lugar": "",
+   "asistencia": false,
+   "tareas": [],
+   "id": "mxilox4xm3e6y",
+   "fecha": 1796970252993,
+   "asis": {}
   }
  ],
  "intenciones": [],
