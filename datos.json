@@ -48,21 +48,6 @@
    "id": "mxhs49752w384",
    "fecha": 1796920579985,
    "asis": {}
-  },
-  {
-   "tipo": "aviso",
-   "publico": null,
-   "ponente": null,
-   "titulo": "Prueba android",
-   "texto": "Probando mensajes",
-   "fijado": true,
-   "cuando": "",
-   "lugar": "",
-   "asistencia": false,
-   "tareas": [],
-   "id": "mxhwz6d0949m6",
-   "fecha": 1796928741109,
-   "asis": {}
   }
  ],
  "intenciones": [],
