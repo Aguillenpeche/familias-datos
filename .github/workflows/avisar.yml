@@ -94,6 +94,13 @@ jobs:
               else if (p.por && !a.por) N.push({ autor: null, solo: a.f, tab: 'colegio', title: 'Colegio: vuelve a faltar ayuda', body: `${fam(p.por)} ya no puede ${a.s === 'l' ? 'llevar' : 'recoger'} a ${nom(a.k, 'vuestros hijos')} el ${fechaC(a.d)}` });
               if (!p) a.k.forEach((x) => ya.add(a.d + a.s + x));
             });
+            const t0 = new Map((c0.tu || []).map((t) => [t.id, t])), via = (x) => `${fechaC(x.d)} (${x.s === 'l' ? 'llevar' : 'recoger'})`;
+            (c1.tu || []).forEach((t) => {
+              const p = t0.get(t.id);
+              if (!p) N.push({ autor: t.autor, solo: t.b.f, tab: 'colegio', title: 'Colegio: ¿cambiáis un turno?', body: `${fam(t.f)} haría vuestro ${via(t.b)} y vosotros su ${via(t.a)}` });
+              else if (!p.est && t.est === 'si') N.push({ autor: null, solo: t.f, tab: 'colegio', title: 'Colegio: cambio de turno hecho', body: `${fam(t.b.f)} hará vuestro ${via(t.a)} y vosotros su ${via(t.b)}` });
+              else if (!p.est && t.est === 'no') N.push({ autor: null, solo: t.f, tab: 'colegio', title: 'Colegio: cambio de turno no aceptado', body: `${fam(t.b.f)} no puede cambiar su ${via(t.b)}` });
+            });
             if (JSON.stringify([c0.fijo, c0.cam, c0.lib]) !== JSON.stringify([c1.fijo, c1.cam, c1.lib])) {
               const porFam = {};
               for (const k of diasLectivos(c1, hoy, 4)) for (const s of ['l', 'r']) {
