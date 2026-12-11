@@ -82,37 +82,78 @@ jobs:
           nuevos('encuestas').forEach((x) => N.push({ autor: x.autor, tab: 'tablon', title: 'Nueva encuesta', body: x.preg }));
           nuevos('intenciones').forEach((x) => N.push({ autor: x.autor, tab: 'oracion', title: 'Nueva intención de oración', body: corta(x.texto, 90) }));
           // ---------- colegio ----------
+          // Reparto automático de los niños en los coches de un viaje (día + ida «l» o vuelta «r»).
+          // Es el mismo código en la app y en los avisos de GitHub (avisar.yml y diario.yml), para que digan lo mismo.
+          //  c: datos.cole · kids: [{k:'fa.lu', f:'fa'}] en orden · fams: ids de familia en orden · k: 'AAAA-MM-DD' · s: 'l'|'r' · dw: 1..5
+          // Reglas: conducen las familias fijas de ese día (menos las que esa semana no pueden) y las que lo cubren esa semana.
+          // Cada familia lleva primero a sus hijos; luego los hermanos van juntos en el primer coche con sitio; si no caben juntos, se reparten.
+          function condCole(c) {
+            if (c && c.cond) return c.cond;
+            var o = {};
+            Object.keys((c && c.fijo) || {}).forEach(function (s) { o[s] = ((c.fijo[s].c) || []).filter(function (x) { return x.k && x.k.length; }).map(function (x) { return x.f; }); });
+            return o;
+          }
+          function plzCole(c, f) {
+            if (c && c.plz && c.plz[f]) return c.plz[f];
+            var m = 0; Object.keys((c && c.fijo) || {}).forEach(function (s) { ((c.fijo[s].c) || []).forEach(function (x) { if (x.f === f) m = Math.max(m, x.p || 0); }); });
+            return m || 4;
+          }
+          function repartoCole(c, kids, fams, k, s, dw) {
+            c = c || {};
+            var key = k + s, ex = (c.exc && c.exc[key]) || {}, no = ex.no || [], si = ex.si || [];
+            var ok = function (f) { return fams.indexOf(f) >= 0 && no.indexOf(f) < 0; };
+            var D = (condCole(c)[dw + s] || []).filter(ok);
+            si.forEach(function (f) { if (ok(f) && D.indexOf(f) < 0) D.push(f); });
+            var cap = {}, car = {}, va = {};
+            D.forEach(function (f) { cap[f] = Math.max(1, plzCole(c, f)); car[f] = []; });
+            var fuera = ((c.nova && c.nova[key]) || []).filter(function (x) { return kids.some(function (y) { return y.k === x; }); });
+            var N = kids.filter(function (x) { return fuera.indexOf(x.k) < 0; }), pin = (c.mov && c.mov[key]) || {};
+            var cabe = function (f, n) { return car[f] && car[f].length + n <= cap[f]; };
+            var pon = function (x, f) { car[f].push(x.k); va[x.k] = f; };
+            N.forEach(function (x) { var f = pin[x.k]; if (f && cabe(f, 1)) pon(x, f); });
+            N.forEach(function (x) { if (!va[x.k] && car[x.f] && cabe(x.f, 1)) pon(x, x.f); });
+            var G = [], gi = {};
+            N.forEach(function (x) { if (va[x.k]) return; if (gi[x.f] == null) { gi[x.f] = G.length; G.push([]); } G[gi[x.f]].push(x); });
+            G.forEach(function (g) {
+              var f = D.filter(function (d) { return cabe(d, g.length); })[0];
+              if (f) g.forEach(function (x) { pon(x, f); });
+              else g.forEach(function (x) { var f2 = D.filter(function (d) { return cabe(d, 1); })[0]; if (f2) pon(x, f2); });
+            });
+            return { D: D, cap: cap, car: car, va: va, sin: N.filter(function (x) { return !va[x.k]; }).map(function (x) { return x.k; }), fuera: fuera, no: no.filter(function (f) { return fams.indexOf(f) >= 0; }), si: si };
+          }
+
           const c1 = ahora.cole || {}, c0 = antes.cole || {};
           if (c1.on && !prueba) {
-            const NOM = nombresDe(ahora), nom = (ks, otro) => listaC(ks.map((k) => NOM[k]).filter(Boolean)) || otro;
-            const hoy = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' }), ya = new Set();
-            const a0 = new Map((c0.ay || []).map((a) => [a.id, a]));
-            (c1.ay || []).forEach((a) => {
-              const p = a0.get(a.id), hora = horasC(c1, a.d)[a.s === 'l' ? 0 : 1];
-              if (!p) N.push({ autor: a.autor, no: a.f, tab: 'colegio', title: 'Colegio: ¿alguien puede ayudar?', body: `¿Alguien puede ${a.s === 'l' ? 'llevar' : 'recoger'} a ${nom(a.k, 'sus hijos')}? ${fechaC(a.d)} · ${hora} · lo pide ${fam(a.f)}` });
-              else if (!p.por && a.por) { N.push({ autor: null, solo: a.f, tab: 'colegio', title: 'Colegio: ya tenéis ayuda', body: `${fam(a.por)} ${a.s === 'l' ? 'llevará' : 'recogerá'} a ${nom(a.k, 'vuestros hijos')} el ${fechaC(a.d)} a las ${hora}` }); a.k.forEach((x) => ya.add(a.d + a.s + x)); }
-              else if (p.por && !a.por) N.push({ autor: null, solo: a.f, tab: 'colegio', title: 'Colegio: vuelve a faltar ayuda', body: `${fam(p.por)} ya no puede ${a.s === 'l' ? 'llevar' : 'recoger'} a ${nom(a.k, 'vuestros hijos')} el ${fechaC(a.d)}` });
-              if (!p) a.k.forEach((x) => ya.add(a.d + a.s + x));
-            });
-            const t0 = new Map((c0.tu || []).map((t) => [t.id, t])), via = (x) => `${fechaC(x.d)} (${x.s === 'l' ? 'llevar' : 'recoger'})`;
-            (c1.tu || []).forEach((t) => {
-              const p = t0.get(t.id);
-              if (!p) N.push({ autor: t.autor, solo: t.b.f, tab: 'colegio', title: 'Colegio: ¿cambiáis un turno?', body: `${fam(t.f)} haría vuestro ${via(t.b)} y vosotros su ${via(t.a)}` });
-              else if (!p.est && t.est === 'si') N.push({ autor: null, solo: t.f, tab: 'colegio', title: 'Colegio: cambio de turno hecho', body: `${fam(t.b.f)} hará vuestro ${via(t.a)} y vosotros su ${via(t.b)}` });
-              else if (!p.est && t.est === 'no') N.push({ autor: null, solo: t.f, tab: 'colegio', title: 'Colegio: cambio de turno no aceptado', body: `${fam(t.b.f)} no puede cambiar su ${via(t.b)}` });
-            });
-            if (JSON.stringify([c0.fijo, c0.cam, c0.lib]) !== JSON.stringify([c1.fijo, c1.cam, c1.lib])) {
+            const NOM = nombresDe(ahora), fams = (ahora.familias || []).map((f) => f.id);
+            const kids = fams.flatMap((f) => Object.keys(NOM).filter((x) => x.split('.')[0] === f).map((x) => ({ k: x, f })));
+            const nom = (ks, otro) => listaC(ks.map((k) => NOM[k]).filter(Boolean)) || otro;
+            const hoy = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' }), via = (k, s) => `${fechaC(k)} (${s === 'l' ? 'ida' : 'vuelta'}, ${horasC(c1, k)[s === 'l' ? 0 : 1]})`;
+            const ya = new Set(), quien = (c1.u && c1.u.dev) || null;
+            const dias = diasLectivos(c1, hoy, 10);
+            for (const k of dias) for (const s of ['l', 'r']) {
+              const e1 = (c1.exc && c1.exc[k + s]) || {}, e0 = (c0.exc && c0.exc[k + s]) || {};
+              const no1 = e1.no || [], no0 = e0.no || [], si1 = e1.si || [], si0 = e0.si || [];
+              no1.filter((f) => !no0.includes(f)).forEach((f) => {
+                const R = repartoCole(c1, kids, fams, k, s, dw(k));
+                N.push({ autor: quien, no: f, nos: R.D, tab: 'colegio', title: 'Colegio: ¿quién lo cubre?', body: `${fam(f)} no puede el ${via(k, s)}.` + (R.sin.length ? ` Falta sitio para ${nom(R.sin, 'algunos niños')}.` : '') });
+                kids.forEach((x) => ya.add(k + s + x.k));
+              });
+              si1.filter((f) => !si0.includes(f)).forEach((f) => { no1.forEach((g) => { N.push({ autor: quien, solo: g, tab: 'colegio', title: 'Colegio: ya está cubierto', body: `${fam(f)} conduce el ${via(k, s)} en vuestro lugar.` }); kids.filter((x) => x.f === g).forEach((x) => ya.add(k + s + x.k)); }); });
+            }
+            const cambio = JSON.stringify([c0.cond, c0.plz, c0.exc, c0.nova, c0.mov, c0.lib]) !== JSON.stringify([c1.cond, c1.plz, c1.exc, c1.nova, c1.mov, c1.lib]);
+            if (cambio) {
               const porFam = {};
-              for (const k of diasLectivos(c1, hoy, 4)) for (const s of ['l', 'r']) {
-                if (libreC(c0, k)) continue;
-                const v0 = asignC(c0, k, s), v1 = asignC(c1, k, s), hora = horasC(c1, k)[s === 'l' ? 0 : 1];
-                const cambia = {};
-                Object.keys(NOM).forEach((x) => { if (v0[x] !== v1[x] && !ya.has(k + s + x)) { const f = x.split('.')[0], q = v1[x] ? (v1[x] === '_' ? 'por su cuenta' : 'con ' + fam(v1[x])) : 'sin coche'; ((cambia[f] = cambia[f] || {})[q] = cambia[f][q] || []).push(NOM[x]); } });
-                Object.entries(cambia).forEach(([f, Q]) => Object.entries(Q).forEach(([q, ns]) => {
-                  const v = q === 'sin coche' ? (ns.length > 1 ? 'se quedan' : 'se queda') + ' sin coche' : q === 'por su cuenta' ? (ns.length > 1 ? 'van' : 'va') + ' por su cuenta' : (s === 'l' ? (ns.length > 1 ? 'van ' : 'va ') : (ns.length > 1 ? 'vuelven ' : 'vuelve ')) + q;
-                  (porFam[f] = porFam[f] || []).push(`${fechaC(k).replace(/^./, (x) => x.toUpperCase())}, ${hora}: ${listaC(ns)} ${v}`); }));
+              for (const k of dias.slice(0, 4)) for (const s of ['l', 'r']) {
+                if (libreC(c0, k) && libreC(c1, k)) continue;
+                const R0 = repartoCole(c0, kids, fams, k, s, dw(k)), R1 = repartoCole(c1, kids, fams, k, s, dw(k)), hora = horasC(c1, k)[s === 'l' ? 0 : 1];
+                const v = (R, x) => (R.va[x] || (R.fuera.includes(x) ? '_' : ''));
+                const Q = {};
+                kids.forEach((x) => { const a0 = libreC(c0, k) ? '' : v(R0, x.k), a1 = v(R1, x.k); if (a0 === a1 || ya.has(k + s + x.k)) return;
+                  const q = a1 === '_' ? 'no' : a1 ? 'con ' + fam(a1) : 'sin sitio'; ((Q[x.f] = Q[x.f] || {})[q] = Q[x.f][q] || []).push(NOM[x.k]); });
+                Object.entries(Q).forEach(([f, G]) => Object.entries(G).forEach(([q, ns]) => {
+                  const pl = ns.length > 1, vb = q === 'sin sitio' ? (pl ? 'se quedan sin sitio' : 'se queda sin sitio') : q === 'no' ? (s === 'l' ? (pl ? 'no van' : 'no va') : (pl ? 'no vuelven' : 'no vuelve')) : (s === 'l' ? (pl ? 'van ' : 'va ') : (pl ? 'vuelven ' : 'vuelve ')) + q;
+                  (porFam[f] = porFam[f] || []).push(`${fechaC(k).replace(/^./, (x) => x.toUpperCase())}, ${hora}: ${listaC(ns)} ${vb}`); }));
               }
-              const quien = (c1.u && c1.u.dev) || null;
               Object.entries(porFam).forEach(([f, L]) => N.push({ autor: quien, solo: f, tab: 'colegio', title: 'Cambio en el colegio', body: L.slice(0, 3).join(' · ') + (L.length > 3 ? ' …' : '') }));
             }
           }
@@ -129,7 +170,7 @@ jobs:
             for (const [clave, enc] of Object.entries(S.s || {})) {
               let s; try { s = abre(enc); } catch (e) { console.log('No se pudo abrir una suscripción.'); continue; }
               const quien = s.admin ? 'Administración' : fam(s.fam);
-              const mios = N.filter((x) => prueba || (x.autor !== s.dev && (!x.solo || (!s.admin && x.solo === s.fam)) && (!x.no || x.no !== s.fam) && !(s.admin && x.tab === 'colegio')));
+              const mios = N.filter((x) => prueba || (x.autor !== s.dev && (!x.solo || (!s.admin && x.solo === s.fam)) && (!x.no || x.no !== s.fam) && (!x.nos || !x.nos.includes(s.fam)) && !(s.admin && x.tab === 'colegio')));
               if (!mios.length) { console.log(quien + ': nada para este móvil.'); continue; }
               const tab = mios[0].tab, url = (s.admin ? 'admin.html' : './') + '#' + (s.admin ? (tab === 'tablon' ? 'tablon' : 'moderar') : tab);
               const p = mios.length === 1 ? { title: mios[0].title, body: mios[0].body } : { title: mios.length + ' novedades en Familias', body: mios.map((x) => x.body).slice(0, 3).join(' · ') };
