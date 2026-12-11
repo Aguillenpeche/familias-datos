@@ -90,7 +90,21 @@
     "17:00"
    ]
   },
-  "ay": [],
+  "ay": [
+   {
+    "id": "mxjku8jobbv42",
+    "d": "2026-12-14",
+    "s": "l",
+    "k": [
+     "fmxg1x9puddt99.fibgu"
+    ],
+    "f": "fmxg1x9puddt99",
+    "nota": "",
+    "por": null,
+    "autor": "mxjfmelkmh3jz",
+    "fecha": 1797029287620
+   }
+  ],
   "lib": [],
   "fijo": {
    "5r": {
@@ -138,11 +152,18 @@
     "x": []
    }
   },
-  "cam": {},
+  "cam": {
+   "2026-12-14l": {
+    "c": [],
+    "x": [
+     "fmxg1w179zvvn8.ane04"
+    ]
+   }
+  },
   "u": {
    "f": "fmxg1x9puddt99",
    "dev": "mxjfmelkmh3jz",
-   "t": 1797028990202
+   "t": 1797029287938
   },
   "tu": []
  }
