@@ -34,21 +34,6 @@
    "fecha": 1796918285605,
    "asis": {},
    "mod": 1796970158112
-  },
-  {
-   "tipo": "charla",
-   "publico": "adultos",
-   "ponente": "Michel Cujó",
-   "titulo": "Charla Diciembre",
-   "texto": "Tendremos como todos los meses nuestra charla de amigos.",
-   "fijado": true,
-   "cuando": "2026-12-17T20:00",
-   "lugar": "Familia Guillén Rodriguez",
-   "asistencia": false,
-   "tareas": [],
-   "id": "mxhs49752w384",
-   "fecha": 1796920579985,
-   "asis": {}
   }
  ],
  "intenciones": [],
