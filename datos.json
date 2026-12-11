@@ -104,29 +104,6 @@
      "no": true
     }
    }
-  },
-  {
-   "tipo": "encuentro",
-   "publico": null,
-   "ponente": null,
-   "titulo": "Visita a residencia de ancianos",
-   "texto": "Tradicional visita de ancianos fe Caritas de Cubas. Cantaremos Villancicos",
-   "fijado": true,
-   "cuando": "2026-12-23T21:00",
-   "lugar": "Residencia Caritas",
-   "asistencia": true,
-   "tareas": [],
-   "id": "mxiy09eyh7b9j",
-   "fecha": 1796990937514,
-   "asis": {
-    "fmxg1x9puddt99": {
-     "a": 2,
-     "n": 1
-    },
-    "fmxg1wutwdf5tw": {
-     "no": true
-    }
-   }
   }
  ],
  "intenciones": [],
