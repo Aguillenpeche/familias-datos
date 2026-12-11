@@ -1310,7 +1310,7 @@ function vTablon(){
   if(ADMIN) return h+inicioAdmin(L,E);
   h+=bloqueColeHoy();
   var P=pendientesFam();
-  h+='<h2 class="lh">Pendiente para vosotros'+(P.length?' · '+P.length:'')+'</h2>'+(P.length?'<div class="list">'+P.map(filaDet).join('')+'</div>':'<div class="card todo"><span class="pic">'+IC.ok+'</span>Nada pendiente por ahora</div>');
+  h+='<h2 class="lh">Pendiente para vosotros'+(P.length?' · '+P.length:'')+'</h2>'+(P.length?'<div class="list">'+P.map(filaDet).join('')+'</div>':'<div class="card todo"><span class="pic">'+IC.ok+'</span>Nada pendiente</div>');
   var Fj=L.filter(function(t){ return t.fijado; }), Ot=L.filter(function(t){ return !t.fijado; });
   if(Fj.length){ h+='<h2 class="lh">Lo importante</h2>'; Fj.forEach(function(t){ h+=tarjetaCorta(t); }); }
   if(Ot.length){ var mx=S.todosAv?Ot.length:3; h+='<h2 class="lh">Avisos · '+Ot.length+'</h2>'; Ot.slice(0,mx).forEach(function(t){ h+=tarjetaCorta(t); });
