@@ -82,7 +82,28 @@
   }
  ],
  "intenciones": [],
- "planes": [],
+ "planes": [
+  {
+   "titulo": "Excursión a Toledo",
+   "que": "Iremos a Misa de rito Mozárabe en la Iglesia de Santa Maria",
+   "donde": "Toledo",
+   "inicio": "2026-12-19T17:00",
+   "fin": "20:00",
+   "adulto": "Guillén Rodriguez-Rabadán",
+   "llevar": "Mochila y agua",
+   "edadMin": 6,
+   "edadMax": 12,
+   "plazas": null,
+   "id": "mxitv5it4cmlu",
+   "familia": "fmxg1x9puddt99",
+   "autor": "mxi2athffuje2",
+   "apuntados": {
+    "fmxg1x9puddt99": 1
+   },
+   "coches": {},
+   "fecha": 1796983980725
+  }
+ ],
  "encuestas": [],
  "fichas": {
   "fmxg1x9puddt99": {
