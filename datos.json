@@ -100,9 +100,10 @@
     ],
     "f": "fmxg1x9puddt99",
     "nota": "",
-    "por": null,
+    "por": "fmxjgb5whi8ndj",
     "autor": "mxjfmelkmh3jz",
-    "fecha": 1797029287620
+    "fecha": 1797029287620,
+    "mod": 1797029423000
    }
   ],
   "lib": [],
@@ -152,11 +153,26 @@
     "x": []
    }
   },
-  "cam": {},
+  "cam": {
+   "2026-12-14l": {
+    "c": [
+     {
+      "f": "fmxjgb5whi8ndj",
+      "p": 4,
+      "k": [
+       "fmxg1x9puddt99.fibgu"
+      ]
+     }
+    ],
+    "x": [
+     "fmxg1w179zvvn8.ane04"
+    ]
+   }
+  },
   "u": {
    "f": "fmxjgb5whi8ndj",
    "dev": "mxjfmelkmh3jz",
-   "t": 1797029391096
+   "t": 1797029423000
   },
   "tu": []
  }
