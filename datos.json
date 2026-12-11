@@ -97,5 +97,42 @@
    "k": "wcunSdquWt4U4pzhwEW5hdKv962VBYjMHNufeHWrxvOzzF+PJuch0cwkJTmdLywp2ek8P/AVjkxy574Ogm+LrlfJfKV1qfJOw69UaOgA5YHuZOcaXgH2FbxfumYJb7ZCzbgqa3x1FRaIvgm+wzyGdhZ6YhkI5jORrLMSVzr15M+DtkovKHCGNSJw7qFTCAbLPIvCVvfnVoaiS29K1e1q69BWzQcyYlDHpYPx3fkTf95URMjUkwsIuJczzWCweTNlrB1D2k2rDtDzVUiLwdKB1AI7/wybrh0nGMaisYUOVYEJhxNiTUIvEd0G9DncDbtlGEEg6FjbJqAQp19OokP1+Q==",
    "h": "k1d55k"
   }
+ },
+ "cole": {
+  "on": true,
+  "coles": [
+   {
+    "id": "a",
+    "n": "Fuenllana"
+   },
+   {
+    "id": "o",
+    "n": "Andel"
+   }
+  ],
+  "h": {
+   "1": [
+    "08:45",
+    "17:00"
+   ],
+   "2": [
+    "08:45",
+    "17:00"
+   ],
+   "3": [
+    "08:45",
+    "17:00"
+   ],
+   "4": [
+    "08:45",
+    "17:00"
+   ],
+   "5": [
+    "08:45",
+    "17:00"
+   ]
+  },
+  "ay": [],
+  "lib": []
  }
 }
