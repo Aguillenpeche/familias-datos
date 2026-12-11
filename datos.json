@@ -126,6 +126,26 @@
    "nov": {
     "fmxg1w179zvvn8": true
    }
+  },
+  {
+   "titulo": "Jjbbbbbbb",
+   "que": "Bbbbb",
+   "donde": "Bbjbb",
+   "inicio": "2026-12-26T17:00",
+   "fin": "20:00",
+   "adulto": "Nuñez Roig",
+   "llevar": "Merienda",
+   "edadMin": 6,
+   "edadMax": 12,
+   "plazas": null,
+   "id": "mxixwrbuloosl",
+   "familia": "fmxg1w179zvvn8",
+   "autor": "mxi2athffuje2",
+   "apuntados": {
+    "fmxg1w179zvvn8": 1
+   },
+   "coches": {},
+   "fecha": 1796990774107
   }
  ],
  "encuestas": [],
