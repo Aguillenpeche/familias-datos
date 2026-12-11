@@ -3,11 +3,6 @@
  "grupo": "Matrimonios de Cubas",
  "familias": [
   {
-   "id": "fmxg1wutwdf5tw",
-   "nombre": "Cano Verheijen",
-   "boda": "05-06"
-  },
-  {
    "id": "fmxg1x9puddt99",
    "nombre": "Guillén Rodriguez-Rabadán",
    "boda": "07-07"
@@ -21,10 +16,6 @@
   "fmxg1x9puddt99": {
    "i": "TwhWePWYrvu80fEW",
    "c": "6FvZfZ/2XnHdZl5XModPla7fjnPKMukh7OU3wn5tEeBjTh5YQtua1LVoajWGLGF18czwJ7EEeTdZUTVhqGuZsLsWCleoH3FxY5K618rrDhYB5o3AziMmPIUFsy/msyIGlfTEwf1k+HXvejRMGZKF0bgyw2MqqZi0zq1wFTPAPi4m8nOmZ5kd8JXcOea0aaMqBwlZZiP57AAyuakT10WepswTwlZf"
-  },
-  "fmxg1wutwdf5tw": {
-   "i": "Q059sJkaRF4XQ22H",
-   "c": "rfjH5m5mk8yxlwkLulvAYzoMcmMfCNNrqdfjzMW2ewUjnWDAJmYEuGdaHWgz9GzXUQihw/I+xQVIiOUO9XfV7Nv+9TQDnPz9iZMr/nn0R5C9yxmmUn+5w8lNH/MazzS6A6O3dSh5OafQAN7xF6ejS8eOuN5qFjY8GCZEFFC8BLpNEb1atEqwH9UrfgBPAw=="
   }
  },
  "cumplesA": {
@@ -33,12 +24,6 @@
    "c": "L6n7jzlz2Rav0KWkiLpE3xpZyZI1vDNZubJlL2FNqgXdI7We6hqQ7XxM+iZjtLrmtmQ2qMamIETYdQb9TQR7FNQPAa7dQi9lGCTXkqCH+ETVyLTSgyuHpDd2/XhVMxB4NnSKxpnmbZ7zFuEZ9Zt5RegK1GgfZb3bhXaxKcs6OFl93jzFItkA3GjBXA==",
    "k": "G+mLngzl04y36/aJXcLHrKlQM63BREkQVBrn7wWD/4nzPqE2RQuOPtbCARZsYIIbsZGECCBp0Mhc/C1wj30jQiarql0lPIqNXjXeUahAGjdhkv10jG0IKVaAYaKYHaP+mwOfEGnXmhsS+Hu+qQLPExD9NbjkJKNLorhuwRz5zxC812I9lZVEc893MgcoRbCl4jyd7Ceu2X5nsI0adIrB8EcNRCibTSFbQ5wfHHzcVBGOX8GJ3P0kys+YBxv51BIDKk5PSSABFmaHPPGE966JlBV2gqhvCVbSsCFP/uEj6gMk+fDc8qZ1h9yXa/1GvcRlmHFCy2j/hDYh1RbAeIxkSQ==",
    "h": "deohk7"
-  },
-  "fmxg1wutwdf5tw": {
-   "i": "5CE2M+94pkVZytQh",
-   "c": "OhhjVw13NyLTjcEd93xzssanrRqaLc4eVAjNVGzLnp0ugWVKE/d4ITUojzFUTm6quT2YBX6/9/A8RfVIxYnkOQKis11GNamOY5093N3mETH2ddKo0TqChZBNS8bG3tYcD8IMeJy2RicuXEjNKlCdYVcdvrw=",
-   "k": "n9No45+KbRlqV+j66RvXeYl2JOQQxJIEzrIw+NM/lZTQSqMa5R7jWsiU4s4ErdhwnVqck0VncbOjarFEszZQTuHh3cgawsGWqVaejlXNlilyz3Rke7cXUrmThSdTyomO+10A6+m6CpK+dXamtK6Eq9Lm4XKV1GYp43lVV75vzUvoi9zi5XqQ+lJBew1jMQvb1h5BKbqttDyYH4eOHsL7hNuTe6ki8WlGOPKZsM5CAmqX+lahFMt1kcZQAfp6fFdXsGARw2VTj68hUmv3/kLAncVwG9A/6SJeEYtpRSvqvlfA4nj/dBBbnrq5YYbJHEwORP30Hen/4ecjO6KWiMy1GA==",
-   "h": "fy5v1o"
   }
  },
  "cole": {
