@@ -153,26 +153,11 @@
     "x": []
    }
   },
-  "cam": {
-   "2026-12-14l": {
-    "c": [
-     {
-      "f": "fmxjgb5whi8ndj",
-      "p": 4,
-      "k": [
-       "fmxg1x9puddt99.fibgu"
-      ]
-     }
-    ],
-    "x": [
-     "fmxg1w179zvvn8.ane04"
-    ]
-   }
-  },
+  "cam": {},
   "u": {
-   "f": "fmxjgb5whi8ndj",
+   "f": "fmxg1x9puddt99",
    "dev": "mxjfmelkmh3jz",
-   "t": 1797029423000
+   "t": 1797029481062
   },
   "tu": []
  }
