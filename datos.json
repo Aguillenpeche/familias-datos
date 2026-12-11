@@ -127,21 +127,6 @@
      "no": true
     }
    }
-  },
-  {
-   "tipo": "aviso",
-   "publico": null,
-   "ponente": null,
-   "titulo": "Fhf",
-   "texto": "Hfhdj",
-   "fijado": true,
-   "cuando": "",
-   "lugar": "",
-   "asistencia": false,
-   "tareas": [],
-   "id": "mxiyhrh8v210q",
-   "fecha": 1796991754076,
-   "asis": {}
   }
  ],
  "intenciones": [],
