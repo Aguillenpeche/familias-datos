@@ -26,13 +26,14 @@
    "titulo": "Comida con Michel Cujó",
    "texto": "Este sábado comemos con Michel. Estáis todos invitados",
    "fijado": true,
-   "cuando": "2026-12-12T21:00",
+   "cuando": "2026-12-12T14:00",
    "lugar": "",
    "asistencia": false,
    "tareas": [],
    "id": "mxhqr2ud70k9q",
    "fecha": 1796918285605,
-   "asis": {}
+   "asis": {},
+   "mod": 1796970158112
   },
   {
    "tipo": "charla",
