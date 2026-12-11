@@ -3,11 +3,6 @@
  "grupo": "Matrimonios de Cubas",
  "familias": [
   {
-   "id": "fmxg1w179zvvn8",
-   "nombre": "Nuñez Roig",
-   "boda": "12-10"
-  },
-  {
    "id": "fmxg1wutwdf5tw",
    "nombre": "Cano Verheijen",
    "boda": "05-06"
@@ -27,10 +22,6 @@
    "i": "TwhWePWYrvu80fEW",
    "c": "6FvZfZ/2XnHdZl5XModPla7fjnPKMukh7OU3wn5tEeBjTh5YQtua1LVoajWGLGF18czwJ7EEeTdZUTVhqGuZsLsWCleoH3FxY5K618rrDhYB5o3AziMmPIUFsy/msyIGlfTEwf1k+HXvejRMGZKF0bgyw2MqqZi0zq1wFTPAPi4m8nOmZ5kd8JXcOea0aaMqBwlZZiP57AAyuakT10WepswTwlZf"
   },
-  "fmxg1w179zvvn8": {
-   "i": "ESvfIs62q4BkJiJ/",
-   "c": "HtQgiuOSkv658wyUA9GyjzVU7MTyWk50PSVVZT5W7WZg3HOmom4ZsTh379EJZvEHfi9+GrLmnOzKq9e4+yl0oYL92h06VvdTM0P3L62BDAIW6iL7DbYbgpa25n8omGyhb7Ed+MqFwSza3YzAaQI8DzNEPCUDcN5XpP/bJwrLMxpXGu2d42DtTqxc+COG"
-  },
   "fmxg1wutwdf5tw": {
    "i": "Q059sJkaRF4XQ22H",
    "c": "rfjH5m5mk8yxlwkLulvAYzoMcmMfCNNrqdfjzMW2ewUjnWDAJmYEuGdaHWgz9GzXUQihw/I+xQVIiOUO9XfV7Nv+9TQDnPz9iZMr/nn0R5C9yxmmUn+5w8lNH/MazzS6A6O3dSh5OafQAN7xF6ejS8eOuN5qFjY8GCZEFFC8BLpNEb1atEqwH9UrfgBPAw=="
@@ -42,12 +33,6 @@
    "c": "L6n7jzlz2Rav0KWkiLpE3xpZyZI1vDNZubJlL2FNqgXdI7We6hqQ7XxM+iZjtLrmtmQ2qMamIETYdQb9TQR7FNQPAa7dQi9lGCTXkqCH+ETVyLTSgyuHpDd2/XhVMxB4NnSKxpnmbZ7zFuEZ9Zt5RegK1GgfZb3bhXaxKcs6OFl93jzFItkA3GjBXA==",
    "k": "G+mLngzl04y36/aJXcLHrKlQM63BREkQVBrn7wWD/4nzPqE2RQuOPtbCARZsYIIbsZGECCBp0Mhc/C1wj30jQiarql0lPIqNXjXeUahAGjdhkv10jG0IKVaAYaKYHaP+mwOfEGnXmhsS+Hu+qQLPExD9NbjkJKNLorhuwRz5zxC812I9lZVEc893MgcoRbCl4jyd7Ceu2X5nsI0adIrB8EcNRCibTSFbQ5wfHHzcVBGOX8GJ3P0kys+YBxv51BIDKk5PSSABFmaHPPGE966JlBV2gqhvCVbSsCFP/uEj6gMk+fDc8qZ1h9yXa/1GvcRlmHFCy2j/hDYh1RbAeIxkSQ==",
    "h": "deohk7"
-  },
-  "fmxg1w179zvvn8": {
-   "i": "0wHSo1IHV2IqQipe",
-   "c": "CmsxlCDOts5InQFweEEC007QBSyw/DriYy51ELDzaUUHLiRrcj/BSObPz00evcQkb+r8pLTpkeBqk+euYmINGuTFrWk2ft34H1EBv/W99msHojvLLPLQM8kSEXjXxPQxzogj2kIqwohZW/Mj9zZ6XzoEJQ==",
-   "k": "5w5d7qXjGPiubpvKs4yBexNiLktNgnQbGn9F/t/dbdAJrBEjuOTTPuxsFt0NhmBauLUkvuR3DDBZOFm0fpiOLZ/KPQcwitshqoOaTn5jEXDiun5Qfqs0Nuq7PxaC5M0qIlnHs7CuidbwLzTQVDi/2FDnm1+vM5UI+9v1GyQ7Q0MWwf/73bOuNICyquS8e/OAyhGQ5zFWnrTHejPUCtIZCgwBORenY/b1c1ES8tS7h/yLr3LCu/hETp5SS+CE8o9pZSNkBo04SK+bbIq8ZQzu3f+dOwvozYNYXpf42GPHNRKYk94zW65juZ+MLKH2CrK350uVlS0C2znMyz8RzuT0pQ==",
-   "h": "2hjtsq"
   },
   "fmxg1wutwdf5tw": {
    "i": "5CE2M+94pkVZytQh",
