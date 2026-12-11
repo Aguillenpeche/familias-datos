@@ -1,6 +1,6 @@
 name: Recordatorios y copias
 
-# Cada tarde: recordatorio de lo que hay mañana a quien le toca.
+# Cada tarde: recordatorio de lo que hay mañana a quien le toca (también quién lleva y recoge en el colegio).
 # Cada mañana: felicitaciones de cumpleaños y aniversarios de boda.
 # Los domingos por la mañana: copia de seguridad de datos.json en la carpeta copias/.
 # Las horas van en hora de Madrid aproximada (GitHub usa hora universal y puede retrasarse unos minutos).
@@ -85,6 +85,18 @@ jobs:
           for (const [clave, enc] of Object.entries(S.s || {})) { try { subs.push(Object.assign({ clave }, abre(enc))); } catch (e) { console.log('No se pudo abrir una suscripción.'); } }
 
           const fam = (id) => ((D.familias || []).find((f) => f.id === id) || {}).nombre || 'Una familia';
+          // ---------- colegio: utilidades ----------
+          const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+          const dw = (k) => new Date(k + 'T12:00:00Z').getUTCDay();
+          const fechaC = (k) => DIAS[dw(k)] + ' ' + (+k.slice(8, 10));
+          const horasC = (c, k) => { const h = (c.h && c.h[dw(k)]) || []; return [h[0] || '08:45', h[1] || '17:00']; };
+          const libreC = (c, k) => dw(k) === 0 || dw(k) === 6 || (c.lib || []).some((l) => k >= l.d && k <= (l.h || l.d));
+          const slotC = (c, k, s) => (c.cam && c.cam[k + s]) || (c.fijo && c.fijo[dw(k) + s]) || { c: [], x: [] };
+          const asignC = (c, k, s) => { const sl = slotC(c, k, s), va = {}; (sl.c || []).forEach((car) => (car.k || []).forEach((x) => { if (!va[x]) va[x] = car.f; })); (sl.x || []).forEach((x) => { if (!va[x]) va[x] = '_'; }); return va; };
+          const listaC = (L) => L.length < 2 ? L.join('') : L.slice(0, -1).join(', ') + ' y ' + L[L.length - 1];
+          const nombresDe = (datos) => { const N = {}; for (const [f, enc] of Object.entries(datos.cumplesA || {})) { try { const o = abre(enc); Object.entries(o.k || {}).forEach(([id, n]) => { N[f + '.' + id] = n; }); } catch (e) {} } return N; };
+          const diasLectivos = (c, desde, n) => { const L = []; let t = new Date(desde + 'T12:00:00Z'); for (let i = 0; L.length < n && i < 30; i++) { const k = t.toISOString().slice(0, 10); if (!libreC(c, k)) L.push(k); t = new Date(t.getTime() + 86400000); } return L; };
+
           const hora = (s) => (s || '').slice(11, 16);
           const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
           const envios = new Map(); // clave -> [{title, body, url}]
@@ -117,6 +129,26 @@ jobs:
                 if (mias.length) { b += ' · Os encargáis de: ' + mias.join(', '); c += ', os encargáis de ' + mias.join(' y ').toLowerCase(); }
                 para(s, { t: a.titulo, b, c, tab: 'tablon' });
               }
+            }
+          }
+
+          // ---------- colegio de mañana ----------
+          const C = D.cole || {};
+          if (modos.includes('recordatorios') && C.on && !libreC(C, MANANA)) {
+            const NOM = nombresDe(D), H = horasC(C, MANANA);
+            console.log('Colegio mañana', MANANA, ':', Object.keys(NOM).length, 'niños con nombre');
+            for (const s of subs) {
+              if (s.admin || !s.fam) continue;
+              const P = [], mios = Object.keys(NOM).filter((x) => x.startsWith(s.fam + '.'));
+              for (const sl of ['l', 'r']) {
+                const hora = H[sl === 'l' ? 0 : 1], va = asignC(C, MANANA, sl), coche = (slotC(C, MANANA, sl).c || []).find((x) => x.f === s.fam && (x.k || []).length);
+                if (coche) P.push(`${hora} ${sl === 'l' ? 'lleváis' : 'recogéis'} a ${listaC(coche.k.map((k) => NOM[k]).filter(Boolean)) || coche.k.length + ' niños'}`);
+                const por = {}, sin = [];
+                mios.forEach((x) => { const f = va[x]; if (!f) sin.push(NOM[x]); else if (f !== s.fam && f !== '_') (por[f] = por[f] || []).push(NOM[x]); });
+                Object.entries(por).forEach(([f, ns]) => P.push(`${hora} ${listaC(ns)} ${sl === 'l' ? (ns.length > 1 ? 'van' : 'va') : (ns.length > 1 ? 'vuelven' : 'vuelve')} con ${fam(f)}`));
+                if (sin.length) P.push(`${hora} ${listaC(sin)} ${sin.length > 1 ? 'no tienen' : 'no tiene'} coche para ${sl === 'l' ? 'ir' : 'volver'}`);
+              }
+              if (P.length) para(s, { t: 'colegio', b: P.join(' · '), c: P.join(', '), tab: 'colegio' });
             }
           }
 

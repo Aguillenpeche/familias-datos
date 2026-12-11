@@ -1,7 +1,8 @@
 name: Avisos al móvil
 
 # Cada vez que la app guarda datos.json, envía un aviso a los móviles
-# que lo han activado con lo que haya de nuevo (avisos, planes, encuestas, intenciones).
+# que lo han activado con lo que haya de nuevo (avisos, planes, encuestas, intenciones
+# y, en el cuadrante del colegio, peticiones de ayuda y cambios de los próximos días).
 
 on:
   push:
@@ -46,6 +47,24 @@ jobs:
           const [dueno, repo] = process.env.REPO.split('/');
           webpush.setVapidDetails(`https://${dueno.toLowerCase()}.github.io/${repo}/`, K.vapidPublic, K.vapidPrivate);
 
+          const rsa = crypto.createPrivateKey(K.rsa);
+          const abre = (o) => {
+            const k = crypto.privateDecrypt({ key: rsa, padding: crypto.constants.RSA_PKCS1_OAEP_PADDING, oaepHash: 'sha256' }, Buffer.from(o.k, 'base64'));
+            const c = Buffer.from(o.c, 'base64'), d = crypto.createDecipheriv('aes-256-gcm', k, Buffer.from(o.i, 'base64'));
+            d.setAuthTag(c.subarray(c.length - 16));
+            return JSON.parse(Buffer.concat([d.update(c.subarray(0, c.length - 16)), d.final()]).toString('utf8'));
+          };
+          // ---------- colegio: utilidades ----------
+          const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+          const dw = (k) => new Date(k + 'T12:00:00Z').getUTCDay();
+          const fechaC = (k) => DIAS[dw(k)] + ' ' + (+k.slice(8, 10));
+          const horasC = (c, k) => { const h = (c.h && c.h[dw(k)]) || []; return [h[0] || '08:45', h[1] || '17:00']; };
+          const libreC = (c, k) => dw(k) === 0 || dw(k) === 6 || (c.lib || []).some((l) => k >= l.d && k <= (l.h || l.d));
+          const slotC = (c, k, s) => (c.cam && c.cam[k + s]) || (c.fijo && c.fijo[dw(k) + s]) || { c: [], x: [] };
+          const asignC = (c, k, s) => { const sl = slotC(c, k, s), va = {}; (sl.c || []).forEach((car) => (car.k || []).forEach((x) => { if (!va[x]) va[x] = car.f; })); (sl.x || []).forEach((x) => { if (!va[x]) va[x] = '_'; }); return va; };
+          const listaC = (L) => L.length < 2 ? L.join('') : L.slice(0, -1).join(', ') + ' y ' + L[L.length - 1];
+          const nombresDe = (datos) => { const N = {}; for (const [f, enc] of Object.entries(datos.cumplesA || {})) { try { const o = abre(enc); Object.entries(o.k || {}).forEach(([id, n]) => { N[f + '.' + id] = n; }); } catch (e) {} } return N; };
+          const diasLectivos = (c, desde, n) => { const L = []; let t = new Date(desde + 'T12:00:00Z'); for (let i = 0; L.length < n && i < 30; i++) { const k = t.toISOString().slice(0, 10); if (!libreC(c, k)) L.push(k); t = new Date(t.getTime() + 86400000); } return L; };
           const leer = (ref) => { try { return JSON.parse(cp.execSync(`git show ${ref}:datos.json`, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })); } catch (e) { return null; } };
           const ahora = JSON.parse(fs.readFileSync('datos.json', 'utf8'));
           if (/^Restaurar/.test(process.env.MENSAJE || '')) { console.log('Copia restaurada: no se avisa.'); process.exit(0); }
@@ -62,6 +81,34 @@ jobs:
           nuevos('planes').forEach((x) => N.push({ autor: x.autor, tab: 'planes', title: 'Nuevo plan para los chicos', body: x.titulo + (x.familia ? ' · ' + fam(x.familia) : '') }));
           nuevos('encuestas').forEach((x) => N.push({ autor: x.autor, tab: 'tablon', title: 'Nueva encuesta', body: x.preg }));
           nuevos('intenciones').forEach((x) => N.push({ autor: x.autor, tab: 'oracion', title: 'Nueva intención de oración', body: corta(x.texto, 90) }));
+          // ---------- colegio ----------
+          const c1 = ahora.cole || {}, c0 = antes.cole || {};
+          if (c1.on && !prueba) {
+            const NOM = nombresDe(ahora), nom = (ks, otro) => listaC(ks.map((k) => NOM[k]).filter(Boolean)) || otro;
+            const hoy = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' }), ya = new Set();
+            const a0 = new Map((c0.ay || []).map((a) => [a.id, a]));
+            (c1.ay || []).forEach((a) => {
+              const p = a0.get(a.id), hora = horasC(c1, a.d)[a.s === 'l' ? 0 : 1];
+              if (!p) N.push({ autor: a.autor, no: a.f, tab: 'colegio', title: 'Colegio: ¿alguien puede ayudar?', body: `¿Alguien puede ${a.s === 'l' ? 'llevar' : 'recoger'} a ${nom(a.k, 'sus hijos')}? ${fechaC(a.d)} · ${hora} · lo pide ${fam(a.f)}` });
+              else if (!p.por && a.por) { N.push({ autor: null, solo: a.f, tab: 'colegio', title: 'Colegio: ya tenéis ayuda', body: `${fam(a.por)} ${a.s === 'l' ? 'llevará' : 'recogerá'} a ${nom(a.k, 'vuestros hijos')} el ${fechaC(a.d)} a las ${hora}` }); a.k.forEach((x) => ya.add(a.d + a.s + x)); }
+              else if (p.por && !a.por) N.push({ autor: null, solo: a.f, tab: 'colegio', title: 'Colegio: vuelve a faltar ayuda', body: `${fam(p.por)} ya no puede ${a.s === 'l' ? 'llevar' : 'recoger'} a ${nom(a.k, 'vuestros hijos')} el ${fechaC(a.d)}` });
+              if (!p) a.k.forEach((x) => ya.add(a.d + a.s + x));
+            });
+            if (JSON.stringify([c0.fijo, c0.cam, c0.lib]) !== JSON.stringify([c1.fijo, c1.cam, c1.lib])) {
+              const porFam = {};
+              for (const k of diasLectivos(c1, hoy, 4)) for (const s of ['l', 'r']) {
+                if (libreC(c0, k)) continue;
+                const v0 = asignC(c0, k, s), v1 = asignC(c1, k, s), hora = horasC(c1, k)[s === 'l' ? 0 : 1];
+                const cambia = {};
+                Object.keys(NOM).forEach((x) => { if (v0[x] !== v1[x] && !ya.has(k + s + x)) { const f = x.split('.')[0], q = v1[x] ? (v1[x] === '_' ? 'por su cuenta' : 'con ' + fam(v1[x])) : 'sin coche'; ((cambia[f] = cambia[f] || {})[q] = cambia[f][q] || []).push(NOM[x]); } });
+                Object.entries(cambia).forEach(([f, Q]) => Object.entries(Q).forEach(([q, ns]) => {
+                  const v = q === 'sin coche' ? (ns.length > 1 ? 'se quedan' : 'se queda') + ' sin coche' : q === 'por su cuenta' ? (ns.length > 1 ? 'van' : 'va') + ' por su cuenta' : (s === 'l' ? (ns.length > 1 ? 'van ' : 'va ') : (ns.length > 1 ? 'vuelven ' : 'vuelve ')) + q;
+                  (porFam[f] = porFam[f] || []).push(`${fechaC(k).replace(/^./, (x) => x.toUpperCase())}, ${hora}: ${listaC(ns)} ${v}`); }));
+              }
+              const quien = (c1.u && c1.u.dev) || null;
+              Object.entries(porFam).forEach(([f, L]) => N.push({ autor: quien, solo: f, tab: 'colegio', title: 'Cambio en el colegio', body: L.slice(0, 3).join(' · ') + (L.length > 3 ? ' …' : '') }));
+            }
+          }
           if (prueba) N.push({ autor: null, tab: 'tablon', title: 'Prueba de avisos', body: 'Si ves esto, los avisos funcionan en este móvil.' });
           console.log('Novedades:', N.length ? N.map((x) => x.title + ' (' + x.body + ')').join(' | ') : 'ninguna');
           if (!N.length) { console.log('Nada nuevo que avisar (por ejemplo, un voto, una edición o un borrado).'); process.exit(0); }
@@ -69,21 +116,14 @@ jobs:
           let S = { v: 1, s: {} };
           
           try { S = JSON.parse(fs.readFileSync('suscripciones.json', 'utf8')); } catch (e) { console.log('Nadie ha activado los avisos todavía.'); process.exit(0); }
-          const rsa = crypto.createPrivateKey(K.rsa);
-          const abre = (o) => {
-            const k = crypto.privateDecrypt({ key: rsa, padding: crypto.constants.RSA_PKCS1_OAEP_PADDING, oaepHash: 'sha256' }, Buffer.from(o.k, 'base64'));
-            const c = Buffer.from(o.c, 'base64'), d = crypto.createDecipheriv('aes-256-gcm', k, Buffer.from(o.i, 'base64'));
-            d.setAuthTag(c.subarray(c.length - 16));
-            return JSON.parse(Buffer.concat([d.update(c.subarray(0, c.length - 16)), d.final()]).toString('utf8'));
-          };
 
           const muertos = [];
           (async () => {
             for (const [clave, enc] of Object.entries(S.s || {})) {
               let s; try { s = abre(enc); } catch (e) { console.log('No se pudo abrir una suscripción.'); continue; }
               const quien = s.admin ? 'Administración' : fam(s.fam);
-              const mios = N.filter((x) => prueba || x.autor !== s.dev);
-              if (!mios.length) { console.log(quien + ': no se le avisa porque lo ha publicado desde ese mismo móvil.'); continue; }
+              const mios = N.filter((x) => prueba || (x.autor !== s.dev && (!x.solo || (!s.admin && x.solo === s.fam)) && (!x.no || x.no !== s.fam) && !(s.admin && x.tab === 'colegio')));
+              if (!mios.length) { console.log(quien + ': nada para este móvil.'); continue; }
               const tab = mios[0].tab, url = (s.admin ? 'admin.html' : './') + '#' + (s.admin ? (tab === 'tablon' ? 'tablon' : 'moderar') : tab);
               const p = mios.length === 1 ? { title: mios[0].title, body: mios[0].body } : { title: mios.length + ' novedades en Familias', body: mios.map((x) => x.body).slice(0, 3).join(' · ') };
               Object.assign(p, { url, n: mios.length, tag: 'familias-' + Date.now() });
