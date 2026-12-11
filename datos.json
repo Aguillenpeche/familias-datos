@@ -222,8 +222,46 @@
   "u": {
    "f": "fmxg1x9puddt99",
    "dev": "mxjfmelkmh3jz",
-   "t": 1797029787041
+   "t": 1797033116710
   },
-  "tu": []
+  "tu": [],
+  "cond": {
+   "5r": [
+    "fmxg1x9puddt99"
+   ],
+   "1l": [
+    "fmxg1x9puddt99"
+   ],
+   "1r": [
+    "fmxg1x9puddt99"
+   ],
+   "2l": [
+    "fmxg1x9puddt99"
+   ],
+   "2r": [
+    "fmxg1x9puddt99"
+   ],
+   "3l": [
+    "fmxg1x9puddt99"
+   ],
+   "3r": [
+    "fmxg1x9puddt99"
+   ],
+   "4l": [
+    "fmxg1x9puddt99"
+   ],
+   "4r": [
+    "fmxg1x9puddt99"
+   ],
+   "5l": [
+    "fmxg1x9puddt99"
+   ]
+  },
+  "plz": {
+   "fmxg1x9puddt99": 4
+  },
+  "exc": {},
+  "nova": {},
+  "mov": {}
  }
 }
