@@ -82,28 +82,7 @@
   }
  ],
  "intenciones": [],
- "planes": [
-  {
-   "id": "mxg8r47af3795",
-   "titulo": "Excursión a Toledo",
-   "que": "Iremos a escuchar una Misa de rito mozárabe y después a tomar unos churros con chocolate.",
-   "donde": "Iglesia de Santa Maria la Mayor. Cafetería D. Julio",
-   "inicio": "2026-12-12T18:00",
-   "fin": "21:00",
-   "adulto": "Cano Verheijen",
-   "llevar": "Uma mochila y agua",
-   "edadMin": 6,
-   "edadMax": 12,
-   "familia": "fmxg1wutwdf5tw",
-   "autor": "mxg3cx7rr25wr",
-   "apuntados": {
-    "fmxg1wutwdf5tw": 7
-   },
-   "fecha": 1796827588103,
-   "calv": 1796831243927,
-   "coches": {}
-  }
- ],
+ "planes": [],
  "encuestas": [],
  "fichas": {
   "fmxg1x9puddt99": {
