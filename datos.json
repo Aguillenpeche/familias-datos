@@ -64,21 +64,6 @@
    "id": "mxilox4xm3e6y",
    "fecha": 1796970252993,
    "asis": {}
-  },
-  {
-   "tipo": "encuentro",
-   "publico": null,
-   "ponente": null,
-   "titulo": "Concurso Villancicos",
-   "texto": "El próximo miércoles en Fuenllana habrá concurso de Villancicos.",
-   "fijado": true,
-   "cuando": "2026-12-16T16:00",
-   "lugar": "",
-   "asistencia": false,
-   "tareas": [],
-   "id": "mximhjvaz88aa",
-   "fecha": 1796971588823,
-   "asis": {}
   }
  ],
  "intenciones": [],
