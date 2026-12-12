@@ -222,7 +222,7 @@
   "u": {
    "f": "fmxjgb5whi8ndj",
    "dev": "mxjfmelkmh3jz",
-   "t": 1797034690217
+   "t": 1797034712844
   },
   "tu": [],
   "cond": {
@@ -268,6 +268,9 @@
   "nova": {},
   "mov": {
    "2026-12-14l": {
+    "fmxjgb5whi8ndj.4ybbc": "fmxg1x9puddt99"
+   },
+   "2026-12-15l": {
     "fmxjgb5whi8ndj.4ybbc": "fmxg1x9puddt99"
    }
   }
