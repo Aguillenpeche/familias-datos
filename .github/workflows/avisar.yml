@@ -1,7 +1,7 @@
 name: Avisos al móvil
 
 # Cada vez que la app guarda datos.json, envía un aviso a los móviles
-# que lo han activado con lo que haya de nuevo (avisos, planes, encuestas, intenciones
+# que lo han activado con lo que haya de nuevo (avisos, charlas, turnos de oración, planes, encuestas, intenciones
 # y, en el cuadrante del colegio, peticiones de ayuda y cambios de los próximos días).
 
 on:
@@ -81,6 +81,9 @@ jobs:
           nuevos('planes').forEach((x) => N.push({ autor: x.autor, tab: 'planes', title: 'Nuevo plan para los chicos', body: x.titulo + (x.familia ? ' · ' + fam(x.familia) : '') }));
           nuevos('encuestas').forEach((x) => N.push({ autor: x.autor, tab: 'tablon', title: 'Nueva encuesta', body: x.preg }));
           nuevos('intenciones').forEach((x) => N.push({ autor: x.autor, tab: 'oracion', title: 'Nueva intención de oración', body: corta(x.texto, 90) }));
+          const DIASC = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'], fdia = (k) => DIASC[new Date(k + 'T12:00:00Z').getUTCDay()] + ' ' + (+k.slice(8, 10));
+          nuevos('charlas').forEach((x) => N.push({ autor: x.autor, tab: 'charlas', title: 'Nueva charla', body: `${x.titulo} · ${fdia(x.dia)}` + ((x.ses || []).some((s) => !s.casa && !s.lugar) ? ' · falta casa: ¿la acogéis?' : '') }));
+          nuevos('turnosOr').forEach((x) => N.push({ autor: x.autor, tab: 'turnos', title: 'Turnos de oración: apuntaos', body: x.titulo + (x.lugar ? ' · ' + x.lugar : '') }));
           // ---------- colegio ----------
           // Reparto automático de los niños en los coches de un viaje (día + ida «l» o vuelta «r»).
           // Es el mismo código en la app y en los avisos de GitHub (avisar.yml y diario.yml), para que digan lo mismo.
@@ -172,7 +175,7 @@ jobs:
               const quien = s.admin ? 'Administración' : fam(s.fam);
               const mios = N.filter((x) => prueba || (x.autor !== s.dev && (!x.solo || (!s.admin && x.solo === s.fam)) && (!x.no || x.no !== s.fam) && (!x.nos || !x.nos.includes(s.fam)) && !(s.admin && x.tab === 'colegio')));
               if (!mios.length) { console.log(quien + ': nada para este móvil.'); continue; }
-              const tab = mios[0].tab, url = (s.admin ? 'admin.html' : './') + '#' + (s.admin ? (tab === 'tablon' ? 'tablon' : 'moderar') : tab);
+              const tab = mios[0].tab, url = (s.admin ? 'admin.html' : './') + '#' + (s.admin ? (['tablon', 'charlas', 'turnos'].includes(tab) ? 'tablon' : 'moderar') : tab);
               const p = mios.length === 1 ? { title: mios[0].title, body: mios[0].body } : { title: mios.length + ' novedades en Familias', body: mios.map((x) => x.body).slice(0, 3).join(' · ') };
               Object.assign(p, { url, n: mios.length, tag: 'familias-' + Date.now() });
               try { await webpush.sendNotification(s.sub, JSON.stringify(p), { TTL: 86400, urgency: 'high' }); console.log(quien + ': enviado.'); }

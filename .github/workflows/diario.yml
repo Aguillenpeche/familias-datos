@@ -132,6 +132,33 @@ jobs:
             }
           }
 
+          // ---------- charlas y turnos de oración de mañana ----------
+          if (modos.includes('recordatorios')) {
+            const G = { h: 'hombres', m: 'mujeres', t: 'todos', j: 'jóvenes' };
+            const CH = (D.charlas || []).filter((c) => c.dia === MANANA);
+            const hm = (s) => { const p = (s || '0:0').split(':'); return +p[0] * 60 + +p[1]; }, mh = (m) => String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+            const dwm = new Date(MANANA + 'T12:00:00Z').getUTCDay();
+            for (const s of subs) {
+              for (const c of CH) {
+                const A = c.asis || {};
+                if (s.admin) { const sin = (c.ses || []).filter((x) => !x.casa && !x.lugar).length; para(s, { t: c.titulo, b: (c.ses || []).map((x) => `${x.hora} ${G[x.g]}`).join(' · ') + (sin ? ` · ${sin} sin casa` : ''), tab: 'tablon' }); continue; }
+                if (A[s.fam] === 'no') continue;
+                const acoge = (c.ses || []).filter((x) => x.casa === s.fam);
+                const b = (c.ses || []).map((x) => `${G[x.g][0].toUpperCase() + G[x.g].slice(1)} ${x.hora}${x.casa ? (x.casa === s.fam ? ' en vuestra casa' : ' en casa de ' + fam(x.casa)) : x.lugar ? ' · ' + x.lugar : ' · falta casa'}`).join(' · ');
+                para(s, { t: 'charla «' + c.titulo + '»', b: b + (A[s.fam] ? '' : ' · ¿Vais?'), c: acoge.length ? 'acogéis en casa' : (c.ses[0] || {}).hora, tab: 'charlas' });
+              }
+              if (s.admin || !s.fam) continue;
+              for (const t of D.turnosOr || []) {
+                const H = t.huecos || {};
+                if (t.tipo === 'dias') { if ((H[MANANA] || []).includes(s.fam)) para(s, { t: t.titulo, b: 'Mañana os toca' + (t.lugar ? ' · ' + t.lugar : ''), c: 'os toca', tab: 'turnos' }); continue; }
+                const fechas = t.rep ? (new Date(t.dia + 'T12:00:00Z').getUTCDay() === dwm && t.dia <= MANANA ? [MANANA] : []) : (t.dia === MANANA ? [MANANA] : []);
+                if (!fechas.length) continue;
+                const mios = Object.keys(H).filter((k) => k.slice(0, 10) === MANANA && H[k].includes(s.fam)).map((k) => k.slice(11)).sort();
+                if (mios.length) para(s, { t: t.titulo, b: mios.map((h) => h + '–' + mh(hm(h) + (+t.tramo || 60))).join(', ') + (t.lugar ? ' · ' + t.lugar : ''), c: mios.join(', '), tab: 'turnos' });
+              }
+            }
+          }
+
           // ---------- colegio de mañana ----------
           // Reparto automático de los niños en los coches de un viaje (día + ida «l» o vuelta «r»).
           // Es el mismo código en la app y en los avisos de GitHub (avisar.yml y diario.yml), para que digan lo mismo.
