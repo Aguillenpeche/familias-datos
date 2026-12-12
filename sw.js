@@ -1,4 +1,4 @@
-const CACHE='familias-65eeed5cac-adf99441c';
+const CACHE='familias-24be9f5e11-aa8738286';
 const FILES=["./", "admin.html", "icon-180.png", "icon-192.png", "icon-512.png", "icon-admin-180.png", "icon-admin-192.png", "icon-admin-512.png", "icon-admin-maskable-512.png", "icon-maskable-512.png", "index.html", "manifest-admin.webmanifest", "manifest.webmanifest"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(FILES.map(u=>c.add(new Request(u,{cache:'reload'})).catch(()=>{})))).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
