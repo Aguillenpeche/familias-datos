@@ -222,7 +222,7 @@
   "u": {
    "f": "fmxg1x9puddt99",
    "dev": "mxjfmelkmh3jz",
-   "t": 1797061036352
+   "t": 1797061048804
   },
   "tu": [],
   "cond": {
@@ -270,7 +270,8 @@
   "nova": {},
   "mov": {
    "2026-12-14l": {
-    "fmxjgb5whi8ndj.4ybbc": "fmxg1x9puddt99"
+    "fmxjgb5whi8ndj.4ybbc": "fmxg1x9puddt99",
+    "fmxjkp231qa9jk.torwm": "fmxjgb5whi8ndj"
    },
    "2026-12-15l": {
     "fmxjgb5whi8ndj.4ybbc": "fmxjgb5whi8ndj"
